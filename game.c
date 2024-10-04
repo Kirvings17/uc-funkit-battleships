@@ -104,9 +104,9 @@ int main (void)
         if (text_display ==1) {
             update_block(); 
         } 
-        if (PIND & (1 << 7)) {
-            horizontal = !horizontal;
-        }
-    }
+    //     if (PIND & (1 << 7)) {
+    //         horizontal = !horizontal;
+    //     }
+    // }
     return 0;
 }
