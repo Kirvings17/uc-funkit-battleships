@@ -106,6 +106,9 @@ int main (void)
             update_block();
             tinygl_update();
         } 
+        if (PIND & (1 << 7)) {
+            horizontal = !horizontal;
+        }
     }
     return 0;
 }
