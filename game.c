@@ -24,28 +24,24 @@ static void update_block(void)
     if (text_display == 1) {
          tinygl_clear();
     }
-    if (horizontal == 1 ){ 
-    for (int col_offset = -1; col_offset <= 1; col_offset++) {
+    if (horizontal) { 
+        // Draw a horizontal block centered at (col, row)
+        for (int col_offset = -1; col_offset <= 1; col_offset++) {
             int col_n = col + col_offset;
             if (col_n >= 0 && col_n < WIDTH) {
                 tinygl_point_t point = {col_n, row};
-                // creates a tinygl_point_t structure
-                tinygl_draw_point(point, 1); 
-                // tun on led
+                tinygl_draw_point(point, 1); // Turn on LED
             }
         }
-    } 
-    if (horizontal == 0 ) {
+    } else {
+        // Draw a vertical block centered at (col, row)
         for (int row_offset = -1; row_offset <= 1; row_offset++) {
             int row_n = row + row_offset;
             if (row_n >= 0 && row_n < HEIGHT) {
                 tinygl_point_t point = {col, row_n};
-                // creates a tinygl_point_t structure
-                tinygl_draw_point(point, 1); 
-                // tun on led
+                tinygl_draw_point(point, 1); // Turn on LED
             }
         }
-
     }
 }
 
@@ -65,35 +61,40 @@ int main (void)
         pacer_wait();
         tinygl_update();
         navswitch_update();
-
-        if(navswitch_push_event_p (NAVSWITCH_NORTH)) {
-            if (horizontal && row>0) {
-            row --; } 
-            if (!horizontal && row>1)
-            {
-            row --; } 
+// w=5
+        if (navswitch_push_event_p(NAVSWITCH_NORTH)) {
+            if (horizontal && row > 0) {
+                row--; 
+            } else if (!horizontal && row > 1) {
+                row--; 
+            } 
         } 
-        if(navswitch_push_event_p (NAVSWITCH_SOUTH)) {
-            if (horizontal && row<6) {
-            row ++; } 
-            if (!horizontal && row<5)
-            {
-            row ++; } 
-            
+
+        // Move Down (South)
+        if (navswitch_push_event_p(NAVSWITCH_SOUTH)) {
+            if (horizontal && row < (HEIGHT - 1)) {
+                row++; 
+            } else if (!horizontal && row < (5)) {
+                row++; 
+            } 
         }
-        if(navswitch_push_event_p (NAVSWITCH_EAST) ) {
-            if (horizontal && col<3) {
-            col++; } 
-            if (!horizontal && col<3)
-            {
-            col ++; } 
+
+        // Move Right (East)
+        if (navswitch_push_event_p(NAVSWITCH_EAST)) {
+            if (horizontal && col < (WIDTH - 2)) { // Allow full width
+                col++; 
+            } else if (!horizontal && col < (WIDTH-1)) {
+                col++; 
+            } 
         }
-        if(navswitch_push_event_p (NAVSWITCH_WEST)) {
-            if (horizontal && col>1) {
-            col--; } 
-            if (!horizontal && col>0)
-            {
-            col --; } 
+
+        // Move Left (West)
+        if (navswitch_push_event_p(NAVSWITCH_WEST)) {
+            if (horizontal && col > 1) {
+                col--; 
+            } else if (!horizontal && col >0) {
+                col--; 
+            } 
         }
         if(navswitch_push_event_p (NAVSWITCH_PUSH)) {
             if (text_display == 0) {
@@ -102,11 +103,9 @@ int main (void)
             }
         }
         if (text_display ==1) {
-            update_block(); 
+            update_block();
+            tinygl_update();
         } 
-        if (PIND & (1 << 7)) {
-            horizontal = !horizontal;
-        }
     }
     return 0;
 }
