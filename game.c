@@ -9,7 +9,7 @@
 
 
 #define PACER_RATE 500
-#define MESSAGE_RATE 10
+#define MESSAGE_RATE 21
 #define WIDTH 5
 #define HEIGHT 7
 
