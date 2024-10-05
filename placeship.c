@@ -13,7 +13,7 @@ void save_location_structure(Ship_Placement*placement, uint8_t row, uint8_t col)
     } else {
         placement->second_ship.row_one=row-1;
         placement->second_ship.row_two=row;
-        placement->second_ship.col= row;
+        placement->second_ship.col= col;
         }
 }
 
