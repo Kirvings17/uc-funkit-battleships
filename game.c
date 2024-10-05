@@ -18,12 +18,17 @@ int main(void) {
     tinygl_clear();
     draw_block(&placement);
 
-    while (1) {
+    uint16_t loop_count = 0;
+    while (loop_count < 500) {
         pacer_wait();
-        tinygl_update();
+        tinygl_update(); 
+        loop_count++;
     }
 
+    tinygl_clear();
+    tinygl_update(); 
     return 0;
 }
+
 
 
