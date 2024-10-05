@@ -67,16 +67,16 @@ void draw_block(const Ship_Placement *placement) {
 
 void update_block(uint8_t size) {
     if (horizontal) {
-        for (int col_offset = 0; col_offset < size; col_offset++) {
-            int col_n = col + col_offset - 1; 
+        for (int col_offset = -1; col_offset < size-1; col_offset++) {
+            int col_n = col + col_offset;
             if (col_n >= 0 && col_n < WIDTH) {
                 tinygl_point_t point = {col_n, row};
                 tinygl_draw_point(point, 1);
             }
         }
     } else {
-        for (int row_offset = 0; row_offset < size; row_offset++) {
-            int row_n = row + row_offset - 1; 
+        for (int row_offset = -1; row_offset < size-1; row_offset++) {
+            int row_n = row + row_offset; 
             if (row_n >= 0 && row_n < HEIGHT) {
                 tinygl_point_t point = {col, row_n};
                 tinygl_draw_point(point, 1);
