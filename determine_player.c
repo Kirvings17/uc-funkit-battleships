@@ -1,33 +1,9 @@
 #include "determine_player.h"
 #include "timer.h"
 
-// #define PACER_RATE 500
-// #define MESSAGE_RATE 10
-
-
-
-// void display_character (char character)
-// {
-//    char buffer[2];
-//    buffer[0] = character;
-//    buffer[1] = '\0';
-//    tinygl_text (buffer);
-// }
 
 bool player_determine(void)
 {
-    char* message = "WELCOME TO BATTLESHIP";
-
-    // system_init ();
-    // tinygl_init (PACER_RATE);
-    // tinygl_font_set (&font5x7_1);
-    // tinygl_text_speed_set (MESSAGE_RATE);
-
-    // button_init ();
-
-    // pacer_init (PACER_RATE);
-
-    // displaytext(message);  // Initial message display
 
     bool player_number = 1;
     bool player_selected = 0;

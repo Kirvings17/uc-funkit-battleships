@@ -18,6 +18,11 @@
 #define EMPTY_F 16 
 
 typedef struct {
+    uint8_t row;
+    uint8_t col;
+} Shotting_done;
+
+typedef struct {
     uint8_t col_one;
     uint8_t col_two;
     uint8_t col_three;
@@ -34,6 +39,12 @@ typedef struct {
     First_Ship first_ship;
     Second_Ship second_ship;
 } Ship_Placement;
+bool is_point_been_placed(uint8_t row_shoot, uint8_t col_shoot, bool shotting[HEIGHT][WIDTH]);
+void save_location_shoot(uint8_t row, uint8_t col, bool shotting[HEIGHT][WIDTH]);
+void draw_all_points(bool shotting[HEIGHT][WIDTH]);
+void update_point(void);
+void placed_point(bool shotting[HEIGHT][WIDTH], Shotting_done* missil);
+
 
 void save_location_structure(Ship_Placement *placement, uint8_t row, uint8_t col);
 void draw_block(const Ship_Placement *placement);
