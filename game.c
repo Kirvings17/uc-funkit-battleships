@@ -12,13 +12,9 @@ void displaytext(char* text) {
         pacer_wait();
         tinygl_update(); 
         navswitch_update(); 
-        // if(navswitch_push_event_p(NAVSWITCH_PUSH)) {
-        //     player1 = true;
-        //     should_loop =false;
-        // } if (PIND & (1<<7)) {
-        //     player1=false;
-        //     should_loop =false;
-        // }
+        if (PIND & (1<<7)) {
+            should_loop =false;
+        }
         loop_count++;
     }
     tinygl_clear();
@@ -37,14 +33,13 @@ int main(void) {
     navswitch_init ();
     ir_uart_init ();
     pacer_init(PACER_RATE);
+    char* message = "WELCOME TO BATTLESHIP";
+    displaytext(message);
     player1 = player_determine ();
-    // char* message = "WELCOME TO BATTLESHIP";
-    // displaytext(message);
-    
+
     Ship_Placement placement;
     initialize_ship_placement(&placement);
 
-    
     if (placement_of_ship(1, 3, &placement)){
     placement_of_ship(0, 2, &placement);
     }
@@ -58,7 +53,7 @@ int main(void) {
         tinygl_update(); 
         loop_count++;
     }
-
+    
     tinygl_clear();
     tinygl_update(); 
 
