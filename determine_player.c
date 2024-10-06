@@ -27,9 +27,9 @@ bool player_determine (void)
 
      //    pacer_init (PACER_RATE);
 
-     //display_character(message);  // Initial message display
+     //displaytext(message);  // Initial message display
 
-     bool player_number;
+     bool player_number = 1;
      bool player_selected = 0;
      bool opponent_selected = 0;
      bool stop = 0; //stops silly things from happening once both players have been selected
@@ -53,6 +53,7 @@ bool player_determine (void)
           if (player_selected && !stop)
           {
                ir_uart_putc ('a');
+               opponent_selected = 1;
           }
 
           // Checks if opponent has choosen what player they are
@@ -65,6 +66,10 @@ bool player_determine (void)
                     opponent_selected = 1;
                     player_selected = 1;
                     player_number = 0;
+                    ir_uart_putc ('b');
+               } else if (ch == 'b')
+               {
+                    opponent_selected = 1;
                }
           }
 

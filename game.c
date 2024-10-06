@@ -12,13 +12,13 @@ void displaytext(char* text) {
         pacer_wait();
         tinygl_update(); 
         navswitch_update(); 
-        if(navswitch_push_event_p(NAVSWITCH_PUSH)) {
-            player1 = true;
-            should_loop =false;
-        } if (PIND & (1<<7)) {
-            player1=false;
-            should_loop =false;
-        }
+        // if(navswitch_push_event_p(NAVSWITCH_PUSH)) {
+        //     player1 = true;
+        //     should_loop =false;
+        // } if (PIND & (1<<7)) {
+        //     player1=false;
+        //     should_loop =false;
+        // }
         loop_count++;
     }
     tinygl_clear();
@@ -64,7 +64,7 @@ int main(void) {
 
     if (player1) {
         displaytext("1");
-    } else {
+    } else if (!player1) {
         displaytext("2");
     }
 
