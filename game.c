@@ -4,8 +4,8 @@ static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
 static bool shot_taken = false;
-static int counthit = 0;
-
+static int counthit = 0; 
+typedef enum { SENDER, RECEIVER} role_t;
 typedef struct {
     uint8_t row;
     uint8_t col;
@@ -29,6 +29,12 @@ void displaytext(char* text) {
     tinygl_update();
 }
 
+void display_character(char character) {
+    char buffer[2];
+    buffer[0] = character;
+    buffer[1] = '\0';
+    displaytext(buffer);
+}
 
 int main(void) {
     system_init();
@@ -59,39 +65,47 @@ int main(void) {
     bool shoot[HEIGHT][WIDTH] = {false};
     Shotting_done shotting = {0};
 
-    // Determine starting player
+    role_t role;
+
+    if (player1) {
+        role= SENDER;
+    } else {
+        role= RECEIVER;
+        
+    }
     player1_turn = player1;
 
-    while (!has_a_winner) {
-        if (player1_turn) {
-            if (!shot_taken) {
-                placed_point(shoot, &shotting);
-                ir_uart_putc("send");     
-                shot_taken = true;
-            }
-        } else {
-            // Handle shot from opponent
-            if (ir_uart_read_ready_p()) {
-                shotting.row = ir_uart_getc(); 
-                displaytext("recive");  // Receive row
-                player1_turn = !player1_turn;  // Switch turn to player 1
-            }
-        }
-        if (shot_taken && ir_uart_read_ready_p()) {
-            char response = ir_uart_getc();
-            displaytext("response");
-  
-            if (has_a_winner) {
-                break;
-            } else {
-                player1_turn = !player1_turn; 
-            }
+    while (1) {
+    pacer_wait();    
+    tinygl_update(); 
+    navswitch_update();  
 
-            shot_taken = !shot_taken;
+    if (role == SENDER) {
+        placed_point(shoot, &shotting);
+        ir_uart_putc('S'); 
+        while (role == SENDER) {
+            if (ir_uart_read_ready_p()) {
+                char received_char = ir_uart_getc();  
+                if (received_char == 'A') {
+                    display_character('A');
+                    role = RECEIVER;
+                }
+            }
         }
-        tinygl_update();
-        pacer_wait();
+    } else if (role == RECEIVER) {
+        if (ir_uart_read_ready_p()) {
+            char received_char = ir_uart_getc();  
+
+            if (received_char == 'S') {
+                display_character(received_char);
+                ir_uart_putc('A');
+                role = SENDER;
+            }
+        }
     }
+}
+
 
     return 0;
-} 
+}
+
