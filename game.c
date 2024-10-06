@@ -1,4 +1,5 @@
 #include "placeship.h"
+#include "determine_player.h"
 static bool player1;
 
 void displaytext(char* text) {
@@ -33,9 +34,12 @@ int main(void) {
     tinygl_text_speed_set(MESSAGE_RATE);
     tinygl_font_set(&font5x7_1);
     tinygl_text_mode_set(TINYGL_TEXT_MODE_SCROLL);
+    navswitch_init ();
+    ir_uart_init ();
     pacer_init(PACER_RATE);
-    char* message = "WELCOME TO BATTLESHIP";
-    displaytext(message);
+    player1 = player_determine ();
+    // char* message = "WELCOME TO BATTLESHIP";
+    // displaytext(message);
     
     Ship_Placement placement;
     initialize_ship_placement(&placement);
