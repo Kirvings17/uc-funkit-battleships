@@ -2,12 +2,26 @@
 #include "determine_player.h"
 #include <string.h>
 #define DELAY_VALUE 5/4
+#define TIMEOUT_PERIOD 500  // Represents 0.5 seconds at a 1ms pacer rate
+
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
 static bool shot_taken = false;
 static int counthit = 0; 
-typedef enum { SENDER, RECEIVER} role_t;
+
+typedef enum { SENDER, RECEIVER } role_t;
+
+char alphabet_matrix[7][5] = {
+    {'A', 'B', 'C', 'D', 'E'},
+    {'F', 'G', 'H', 'I', 'J'},
+    {'K', 'L', 'M', 'N', 'O'},
+    {'P', 'Q', 'R', 'S', 'T'},
+    {'U', 'V', 'W', 'X', 'Y'},
+    {'Z', '1', '2', '3', '4'},
+    {'9', '8', '7', '6', '5'}
+};
+
 typedef struct {
     uint8_t row;
     uint8_t col;
@@ -16,9 +30,8 @@ typedef struct {
 void displaytext(char* text) {
     tinygl_text(text);
     uint16_t loop_count = 0;
-    uint16_t loop_time =strlen(text)*(PACER_RATE *DELAY_VALUE);
-    bool should_loop = true;
-
+    uint16_t loop_time = strlen(text) * (PACER_RATE * DELAY_VALUE);
+    
     while (loop_count < loop_time) {
         pacer_wait();
         tinygl_update();
@@ -47,7 +60,7 @@ int main(void) {
     ir_uart_init();
     pacer_init(PACER_RATE);
 
-    char* message = "BATTLE";
+    char* message = "1";
     displaytext(message);
     player1 = player_determine();
 
@@ -65,57 +78,65 @@ int main(void) {
     bool shoot[HEIGHT][WIDTH] = {false};
     Shotting_done shotting = {0};
 
-    role_t role;
-
-    if (player1) {
-        role= SENDER;
-    } else {
-        role= RECEIVER;
-        tinygl_clear();
-    }
+    role_t role = player1 ? SENDER : RECEIVER;
     player1_turn = player1;
-    char pass='Q';
+    char pass = 'Q';
 
-// start communication 
+    // Start communication
     while (1) {
-    pacer_wait();    
-    tinygl_update(); 
-    navswitch_update();  
+        pacer_wait();
+        tinygl_update();
+        navswitch_update();
 
-    if (role == SENDER) {
-        placed_point(shoot, &shotting);
-        ir_uart_putc('S');
-        
-        while (role == SENDER) {
+        if (role == SENDER) {
+            placed_point(shoot, &shotting);
+            char message = alphabet_matrix[shotting.row][shotting.col];
+            ir_uart_putc('*');
+            
+            uint16_t time_waited = 0; 
+
+            while (role == SENDER) {
+                if (ir_uart_read_ready_p()) {
+                    char received_char = ir_uart_getc();
+                    if (received_char == 'A') {
+                        ir_uart_putc(message); 
+                        display_character('D');
+                        time_waited = 0; 
+                    } else if (received_char == 'H') {
+                        displaytext("HIT");
+                        ir_uart_putc('K');
+                        break;  
+                    }
+                }
+
+                
+                pacer_wait();
+                time_waited++;
+
+            
+                if (time_waited >= TIMEOUT_PERIOD) {
+                    ir_uart_putc(message);  /
+                    time_waited = 0;  
+                }
+            }
+            role = RECEIVER; 
+        } else if (role == RECEIVER) {
             if (ir_uart_read_ready_p()) {
-                char received_char = ir_uart_getc();  
-                if (received_char == 'A') {
-                    display_character('A');
-                    ir_uart_putc('K');
-                    break; 
+                char received_char = ir_uart_getc();
+
+                if (received_char == '*') {
+                    display_character(received_char);
+                    ir_uart_putc('A'); 
+                    pass = 'S';
+                } else if (received_char != 'K' && pass == 'S') {
+                    ir_uart_putc('H'); 
+                } else if (received_char == 'K' && pass == 'S') {
+                    display_character(received_char);
+                    pass = 'Q';
+                    role = SENDER;
                 }
             }
         }
-        role = RECEIVER; // Switch to RECEIVER after sending
-    } else if (role == RECEIVER) {
-        if (ir_uart_read_ready_p()) {
-            char received_char = ir_uart_getc(); 
-
-            if (received_char == 'S') {
-                display_character(received_char);
-                ir_uart_putc('A'); // Respond to SENDER
-                pass='S';
-            } else if (received_char == 'K' && pass=='S') {
-                display_character(received_char);
-                pass='Q';
-                role = SENDER; // Switch back to SENDER
-            }
-        }
     }
-}
-
-
-
     return 0;
 }
-
