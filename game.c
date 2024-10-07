@@ -16,7 +16,7 @@ void displaytext(char* text) {
     uint16_t loop_count = 0;
     bool should_loop = true;
 
-    while (should_loop) {
+    while (loop_count<1000) {
         pacer_wait();
         tinygl_update();
         navswitch_update();
