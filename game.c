@@ -27,6 +27,18 @@ typedef struct {
     uint8_t col;
 } Shot_response;
 
+bool check_shoot(char shoot , Ship_Placement* placement) {
+    // Check if the shot hits any part of the ships
+    if ((alphabet_matrix[placement->first_ship.row][placement->first_ship.col_one] == shoot) ||
+        (alphabet_matrix[placement->first_ship.row][placement->first_ship.col_two] == shoot) ||
+        (alphabet_matrix[placement->first_ship.row][placement->first_ship.col_three] == shoot) ||
+        (alphabet_matrix[placement->second_ship.row_one][placement->second_ship.col] == shoot) ||
+        (alphabet_matrix[placement->second_ship.row_two][placement->second_ship.col] == shoot)) {
+        return true;
+    }
+    return false;
+}
+
 void displaytext(char* text) {
     tinygl_text(text);
     uint16_t loop_count = 0;
@@ -82,61 +94,76 @@ int main(void) {
     player1_turn = player1;
     char pass = 'Q';
 
-    // Start communication
+    char received_char = 0; // Declare outside the loop
+    int count = 0;
+
     while (1) {
         pacer_wait();
         tinygl_update();
         navswitch_update();
 
         if (role == SENDER) {
+            PORTC |= (1 << 2);  // Signal LED or action for SENDER
             placed_point(shoot, &shotting);
             char message = alphabet_matrix[shotting.row][shotting.col];
-            ir_uart_putc('*');
-            
+            ir_uart_putc(message);
             uint16_t time_waited = 0; 
+            bool message_received = false;  // Flag to check if message is received
 
-            while (role == SENDER) {
+            while (!message_received) {
+                pacer_wait();  // Maintain pacing
+
                 if (ir_uart_read_ready_p()) {
-                    char received_char = ir_uart_getc();
-                    if (received_char == 'A') {
-                        ir_uart_putc(message); 
-                        display_character('D');
-                        time_waited = 0; 
-                    } else if (received_char == 'H') {
+                    received_char = ir_uart_getc();  // Receive response
+                    if (received_char == 'H') {  // Check for HIT response
                         displaytext("HIT");
-                        ir_uart_putc('K');
-                        break;  
+                        ir_uart_putc('@');
+                         pacer_wait();
+                        message_received = true;  // Set flag to indicate message received
+                     // Switch role only after HIT is received
+                    }
+                    if (received_char == 'M') {  // Check for HIT response
+                        displaytext("MIS");
+                        ir_uart_putc('@');
+                         pacer_wait();
+                        message_received = true;  // Set flag to indicate message received
+                     // Switch role only after HIT is received
                     }
                 }
-
-                
-                pacer_wait();
-                time_waited++;
-
+            }
             
-                if (time_waited >= TIMEOUT_PERIOD) {
-                    ir_uart_putc(message);  /
-                    time_waited = 0;  
-                }
-            }
-            role = RECEIVER; 
-        } else if (role == RECEIVER) {
-            if (ir_uart_read_ready_p()) {
-                char received_char = ir_uart_getc();
 
-                if (received_char == '*') {
-                    display_character(received_char);
-                    ir_uart_putc('A'); 
-                    pass = 'S';
-                } else if (received_char != 'K' && pass == 'S') {
-                    ir_uart_putc('H'); 
-                } else if (received_char == 'K' && pass == 'S') {
-                    display_character(received_char);
-                    pass = 'Q';
-                    role = SENDER;
+            PORTC &= ~(1 << 2);  // Turn off signal
+            role = RECEIVER; 
+        } 
+        
+        else if (role == RECEIVER) {
+            // Wait to receive the message from SENDER
+            bool has_received = false;
+            
+            while (!has_received ) {
+                pacer_wait();  // Maintain pacing
+                if (ir_uart_read_ready_p()) {
+                    char received_char_2 = ir_uart_getc();  // Receive message
+                    if (received_char_2 != 'H' && received_char_2 !='M'){
+                        if (received_char_2 != '@' ){
+                            bool x= check_shoot(received_char_2 , &placement);
+                            if (x) {
+                            ir_uart_putc('H');}
+                            else if(!x) {ir_uart_putc('M');}}  // Send HIT response
+                    if (received_char_2 == '@')
+                    {
+                        has_received = true;
+                        break;    
+                    } 
+                    } // Switch back to SENDER after processing
+                } else {
+                    continue;
                 }
             }
+            role = SENDER; 
         }
     }
+
     return 0;
 }
