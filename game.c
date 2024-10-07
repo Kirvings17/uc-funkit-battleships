@@ -1,7 +1,7 @@
 #include "placeship.h"
 #include "determine_player.h"
 #include <string.h>
-#define DELAY_VALUE 5/4;
+#define DELAY_VALUE 5/4
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
@@ -71,10 +71,12 @@ int main(void) {
         role= SENDER;
     } else {
         role= RECEIVER;
-        
+        tinygl_clear();
     }
     player1_turn = player1;
+    char pass='Q';
 
+// start communication 
     while (1) {
     pacer_wait();    
     tinygl_update(); 
@@ -82,28 +84,36 @@ int main(void) {
 
     if (role == SENDER) {
         placed_point(shoot, &shotting);
-        ir_uart_putc('S'); 
+        ir_uart_putc('S');
+        
         while (role == SENDER) {
             if (ir_uart_read_ready_p()) {
                 char received_char = ir_uart_getc();  
                 if (received_char == 'A') {
                     display_character('A');
-                    role = RECEIVER;
+                    ir_uart_putc('K');
+                    break; 
                 }
             }
         }
+        role = RECEIVER; // Switch to RECEIVER after sending
     } else if (role == RECEIVER) {
         if (ir_uart_read_ready_p()) {
-            char received_char = ir_uart_getc();  
+            char received_char = ir_uart_getc(); 
 
             if (received_char == 'S') {
                 display_character(received_char);
-                ir_uart_putc('A');
-                role = SENDER;
+                ir_uart_putc('A'); // Respond to SENDER
+                pass='S';
+            } else if (received_char == 'K' && pass=='S') {
+                display_character(received_char);
+                pass='Q';
+                role = SENDER; // Switch back to SENDER
             }
         }
     }
 }
+
 
 
     return 0;
