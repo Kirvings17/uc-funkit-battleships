@@ -1,5 +1,7 @@
 #include "placeship.h"
 #include "determine_player.h"
+#include <string.h>
+#define DELAY_VALUE 5/4;
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
@@ -14,15 +16,13 @@ typedef struct {
 void displaytext(char* text) {
     tinygl_text(text);
     uint16_t loop_count = 0;
+    uint16_t loop_time =strlen(text)*(PACER_RATE *DELAY_VALUE);
     bool should_loop = true;
 
-    while (loop_count<1000) {
+    while (loop_count < loop_time) {
         pacer_wait();
         tinygl_update();
         navswitch_update();
-        if (PIND & (1 << 7)) {
-            should_loop = false;
-        }
         loop_count++;
     }
     tinygl_clear();
@@ -38,7 +38,7 @@ void display_character(char character) {
 
 int main(void) {
     system_init();
-    DDRC |= (1 << 2);  // Set pin 2 of port C as output
+    DDRC |= (1 << 2); 
     navswitch_init();
     tinygl_init(PACER_RATE);
     tinygl_text_speed_set(MESSAGE_RATE);
@@ -47,7 +47,7 @@ int main(void) {
     ir_uart_init();
     pacer_init(PACER_RATE);
 
-    char* message = "WELCOME TO BATTLESHIP";
+    char* message = "BATTLE";
     displaytext(message);
     player1 = player_determine();
 
