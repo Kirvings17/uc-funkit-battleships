@@ -9,6 +9,7 @@ static bool player1_turn;
 static bool has_a_winner = false;
 static bool shot_taken = false;
 static int counthit = 0; 
+static int distinct_point_place = 4;
 
 typedef enum { SENDER, RECEIVER } role_t;
 
@@ -34,6 +35,7 @@ bool check_shoot(char shoot , Ship_Placement* placement) {
         (alphabet_matrix[placement->first_ship.row][placement->first_ship.col_three] == shoot) ||
         (alphabet_matrix[placement->second_ship.row_one][placement->second_ship.col] == shoot) ||
         (alphabet_matrix[placement->second_ship.row_two][placement->second_ship.col] == shoot)) {
+        counthit+=1;
         return true;
     }
     return false;
@@ -109,7 +111,7 @@ int main(void) {
     char received_char = 0; // Declare outside the loop
     int count = 0;
 
-    while (1) {
+    while (!has_a_winner) {
         pacer_wait();
         tinygl_update();
         navswitch_update();
@@ -129,7 +131,7 @@ int main(void) {
                     received_char = ir_uart_getc();  // Receive response
                     if (received_char == 'H') {  // Check for HIT response
                         displaytext("HIT");
-                        delay(7);
+                        delay(1);
                         ir_uart_putc('@');
                         delay(0.9);
                         break;  // Set flag to indicate message received
@@ -137,11 +139,17 @@ int main(void) {
                     }
                     if (received_char == 'M') {  // Check for HIT response
                         displaytext("MISS");
-                        delay(3);
+                        delay(1);
                         ir_uart_putc('@');
                         
                         break;  // Set flag to indicate message received
                      // Switch role only after HIT is received
+                    }
+                    if (received_char == 'W') {
+                        displaytext("CONGRATULATION YOU WIN");
+                        has_a_winner = true;
+                        break;
+
                     }
                 }
             }
@@ -163,9 +171,15 @@ int main(void) {
                         if (received_char_2 != '@' ){
                             bool x= check_shoot(received_char_2 , &placement);
                             if (x) {
-                            ir_uart_putc('H');
-                            // displaytext("GOT HIT");
-                            // delay(1);
+                            if (distinct_point_place<=counthit) {
+                                ir_uart_putc('W');
+                                displaytext("GAME OVER YOU LOST");
+                                has_received = true;
+                                has_a_winner = true;
+                                break;
+                            } else {
+                                ir_uart_putc('H');
+                            }
                             }
                             else if(!x) {ir_uart_putc('M');}}  // Send HIT response
                     if (received_char_2 == '@')
