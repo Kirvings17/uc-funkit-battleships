@@ -14,8 +14,8 @@ typedef enum { SENDER, RECEIVER } role_t;
 
 char alphabet_matrix[7][5] = {
     {'A', 'B', 'C', 'D', 'E'},
-    {'F', 'G', 'H', 'I', 'J'},
-    {'K', 'L', 'M', 'N', 'O'},
+    {'F', 'G', 'h', 'I', 'J'},
+    {'K', 'L', 'm', 'N', 'O'},
     {'P', 'Q', 'R', 'S', 'T'},
     {'U', 'V', 'W', 'X', 'Y'},
     {'Z', '1', '2', '3', '4'},
@@ -54,6 +54,18 @@ void displaytext(char* text) {
     tinygl_update();
 }
 
+void delay(int time) {
+    // tinygl_text(text);
+    uint16_t loop_count = 0;
+    uint16_t loop_time = time * (PACER_RATE * DELAY_VALUE);
+    
+    while (loop_count < loop_time) {
+        pacer_wait();
+        loop_count++;
+    }
+    // tinygl_clear();
+    // tinygl_update();
+}
 void display_character(char character) {
     char buffer[2];
     buffer[0] = character;
@@ -117,16 +129,18 @@ int main(void) {
                     received_char = ir_uart_getc();  // Receive response
                     if (received_char == 'H') {  // Check for HIT response
                         displaytext("HIT");
+                        delay(7);
                         ir_uart_putc('@');
-                         pacer_wait();
-                        message_received = true;  // Set flag to indicate message received
+                        delay(0.9);
+                        break;  // Set flag to indicate message received
                      // Switch role only after HIT is received
                     }
                     if (received_char == 'M') {  // Check for HIT response
-                        displaytext("MIS");
+                        displaytext("MISS");
+                        delay(3);
                         ir_uart_putc('@');
-                         pacer_wait();
-                        message_received = true;  // Set flag to indicate message received
+                        
+                        break;  // Set flag to indicate message received
                      // Switch role only after HIT is received
                     }
                 }
@@ -149,17 +163,18 @@ int main(void) {
                         if (received_char_2 != '@' ){
                             bool x= check_shoot(received_char_2 , &placement);
                             if (x) {
-                            ir_uart_putc('H');}
+                            ir_uart_putc('H');
+                            // displaytext("GOT HIT");
+                            // delay(1);
+                            }
                             else if(!x) {ir_uart_putc('M');}}  // Send HIT response
                     if (received_char_2 == '@')
                     {
                         has_received = true;
                         break;    
                     } 
-                    } // Switch back to SENDER after processing
-                } else {
-                    continue;
-                }
+                    } 
+                } 
             }
             role = SENDER; 
         }
