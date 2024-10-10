@@ -11,8 +11,7 @@
 #include <avr/io.h>
 
 
-#define PACER_RATE 500
-#define MESSAGE_RATE 10
+
 #define WIDTH 5
 #define HEIGHT 7
 #define EMPTY_F 16 

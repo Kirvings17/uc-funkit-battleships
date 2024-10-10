@@ -1,13 +1,13 @@
 #include "placeship.h"
 #include "determine_player.h"
-#include <string.h>
-#define DELAY_VALUE 5/4
-#define TIMEOUT_PERIOD 500  // Represents 0.5 seconds at a 1ms pacer rate
+#include "letterdisplay.h"
+
+#define TIMEOUT_PERIOD 500  
 
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
-static bool shot_taken = false;
+
 static int counthit = 0; 
 static int distinct_point_place = 4;
 
@@ -41,20 +41,6 @@ bool check_shoot(char shoot , Ship_Placement* placement) {
     return false;
 }
 
-void displaytext(char* text) {
-    tinygl_text(text);
-    uint16_t loop_count = 0;
-    uint16_t loop_time = strlen(text) * (PACER_RATE * DELAY_VALUE);
-    
-    while (loop_count < loop_time) {
-        pacer_wait();
-        tinygl_update();
-        navswitch_update();
-        loop_count++;
-    }
-    tinygl_clear();
-    tinygl_update();
-}
 
 void delay(int time) {
     // tinygl_text(text);
@@ -67,12 +53,6 @@ void delay(int time) {
     }
     // tinygl_clear();
     // tinygl_update();
-}
-void display_character(char character) {
-    char buffer[2];
-    buffer[0] = character;
-    buffer[1] = '\0';
-    displaytext(buffer);
 }
 
 int main(void) {
