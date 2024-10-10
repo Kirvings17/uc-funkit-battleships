@@ -64,6 +64,8 @@ bool check_shoot(char shoot , Ship_Placement* placement) {
 }
 
 
+
+
 void delay(int time) {
     uint16_t loop_count = 0;
     uint16_t loop_time = time * (PACER_RATE * DELAY_VALUE);
@@ -106,9 +108,6 @@ int main(void) {
 
     delay(1);
     tinygl_clear();
-
-
-    
 
     role_t role;
 

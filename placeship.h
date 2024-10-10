@@ -65,7 +65,7 @@ bool is_point_been_placed(uint8_t row_shoot, uint8_t col_shoot, bool shotting[HE
 void save_location_shoot(uint8_t row, uint8_t col, bool shotting[HEIGHT][WIDTH]) ;
 void draw_all_points(bool shotting[HEIGHT][WIDTH]) ;
 void update_point(void);
-// void placed_point(bool shotting[HEIGHT][WIDTH], Shotting_done* missil);
+
 
 
 void save_location_structure(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
@@ -74,5 +74,10 @@ void update_block(uint8_t size, Orientation orientation);
 bool placement_of_ship( Ship_Placement *placement,Shootting *shoot,Object object_p,bool shotting[HEIGHT][WIDTH]);
 void initialize_ship_placement(Ship_Placement *placement) ;
 void initialize_shoot(Shootting *shoot);
+bool placement_of_ship_one(Ship_Placement *placement);
+bool placement_of_ship_two(Ship_Placement *placement);
+void placement_shot(Shootting *shoot,bool shotting[HEIGHT][WIDTH]);
+void tingle_orientation(Orientation *orientation_p);
+
 
 #endif 
