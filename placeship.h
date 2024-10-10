@@ -1,6 +1,7 @@
 #ifndef PLACESHIP_H
 #define PLACESHIP_H
 
+
 #include <stdint.h>
 #include <stdbool.h>
 #include "system.h"
@@ -15,40 +16,63 @@
 #define WIDTH 5
 #define HEIGHT 7
 #define EMPTY_F 16 
+#define SHIP_1_SIZE 3
+#define SHIP_2_SIZE 2
+#define SHOOT_SIZE 1
+
+typedef enum { SHOOT,
+    SHIP_2,
+    SHIP_1 
+    } Object;
+typedef enum {
+    HORIZONTAL,
+    VERTICAL,
+    NONE
+    } Orientation;
 
 typedef struct {
+    Object type;
     uint8_t row;
     uint8_t col;
-} Shotting_done;
+    Orientation orientation ;
+
+} Shootting;
 
 typedef struct {
-    uint8_t col_one;
-    uint8_t col_two;
-    uint8_t col_three;
-    uint8_t row;
+    uint8_t variable_location_1;
+    uint8_t variable_location_2;
+    uint8_t variable_location_3;
+    uint8_t none_variable;
+    Object type;
+    Orientation orientation;
 } First_Ship;
 
 typedef struct {
-    uint8_t row_one;
-    uint8_t row_two;
-    uint8_t col;
+    uint8_t variable_location_1;
+    uint8_t variable_location_2;
+    uint8_t none_variable;
+    Object type;
+    Orientation orientation;
+    
 } Second_Ship;
 
 typedef struct {
     First_Ship first_ship;
     Second_Ship second_ship;
+  
 } Ship_Placement;
 bool is_point_been_placed(uint8_t row_shoot, uint8_t col_shoot, bool shotting[HEIGHT][WIDTH]);
-void save_location_shoot(uint8_t row, uint8_t col, bool shotting[HEIGHT][WIDTH]);
-void draw_all_points(bool shotting[HEIGHT][WIDTH]);
+void save_location_shoot(uint8_t row, uint8_t col, bool shotting[HEIGHT][WIDTH]) ;
+void draw_all_points(bool shotting[HEIGHT][WIDTH]) ;
 void update_point(void);
-void placed_point(bool shotting[HEIGHT][WIDTH], Shotting_done* missil);
+// void placed_point(bool shotting[HEIGHT][WIDTH], Shotting_done* missil);
 
 
-void save_location_structure(Ship_Placement *placement, uint8_t row, uint8_t col);
+void save_location_structure(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
 void draw_block(const Ship_Placement *placement);
-void update_block(uint8_t size);
-bool placement_of_ship(bool ship_is_horizontal, uint8_t size, Ship_Placement *placement);
-void initialize_ship_placement(Ship_Placement *placement);
+void update_block(uint8_t size, Orientation orientation);
+bool placement_of_ship( Ship_Placement *placement,Shootting *shoot,Object object_p,bool shotting[HEIGHT][WIDTH]);
+void initialize_ship_placement(Ship_Placement *placement) ;
+void initialize_shoot(Shootting *shoot);
 
 #endif 
