@@ -69,9 +69,11 @@ letterdisplay.o: letterdisplay.c letterdisplay.h
 	$(CC) -c $(CFLAGS) letterdisplay.c -o letterdisplay.o
 
 # Link: create ELF output file from object files.
-game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o placeship.o determine_player.o letterdisplay.o
+game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o placeship.o determine_player.o letterdisplay.o 
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
+
+
 
 # Target: clean project.
 .PHONY: clean

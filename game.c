@@ -2,14 +2,13 @@
 #include "determine_player.h"
 #include "letterdisplay.h"
 
-#define TIMEOUT_PERIOD 500  
 
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
 
 static int counthit = 0; 
-static int distinct_point_place = 4;
+static int distinct_point_place = 5;
 
 typedef enum { SENDER, RECEIVER } role_t;
 
@@ -30,6 +29,7 @@ typedef struct {
 
 bool check_shoot(char shoot , Ship_Placement* placement) {
     bool did_it_hit=false;
+    
     if (placement->first_ship.orientation == HORIZONTAL) {
         if ((alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_1] == shoot) ||
         (alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_2] == shoot) ||
@@ -70,6 +70,7 @@ void delay(int time) {
     
     while (loop_count < loop_time) {
         pacer_wait();
+        tinygl_update(); 
         loop_count++;
     }
 }
@@ -99,17 +100,30 @@ int main(void) {
     if (placement_of_ship(&placement,&shott_hit,SHIP_1,shoot)) {
         placement_of_ship(&placement,&shott_hit,SHIP_2,shoot);
     }
-
     tinygl_clear();
     draw_block(&placement);
+    tinygl_update(); 
+
+    delay(1);
+    tinygl_clear();
 
 
+    
 
-    role_t role = player1 ? SENDER : RECEIVER;
+    role_t role;
+
+    if (player1) {
+        role= SENDER;
+    } else {
+        role= RECEIVER;
+        
+    }
+
+
     player1_turn = player1;
     char pass = 'Q';
 
-    char received_char = 0; // Declare outside the loop
+    char received_char = 0; 
     int count = 0;
 
     while (!has_a_winner) {
@@ -118,33 +132,30 @@ int main(void) {
         navswitch_update();
 
         if (role == SENDER) {
-            PORTC |= (1 << 2);  // Signal LED or action for SENDER
+            PORTC |= (1 << 2); 
             placement_of_ship(&placement,&shott_hit,SHOOT,shoot);
             char message = alphabet_matrix[shott_hit.row][shott_hit.col];
             ir_uart_putc(message);
             uint16_t time_waited = 0; 
-            bool message_received = false;  // Flag to check if message is received
+            bool message_received = false; 
 
             while (!message_received) {
-                pacer_wait();  // Maintain pacing
-
+                pacer_wait(); 
                 if (ir_uart_read_ready_p()) {
-                    received_char = ir_uart_getc();  // Receive response
-                    if (received_char == 'H') {  // Check for HIT response
+                    received_char = ir_uart_getc();  
+                    if (received_char == 'H') { 
                         displaytext("HIT");
                         delay(1);
                         ir_uart_putc('@');
                         delay(0.9);
-                        break;  // Set flag to indicate message received
-                     // Switch role only after HIT is received
+                        break;  
                     }
-                    if (received_char == 'M') {  // Check for HIT response
+                    if (received_char == 'M') {  
                         displaytext("MISS");
                         delay(1);
                         ir_uart_putc('@');
                         
-                        break;  // Set flag to indicate message received
-                     // Switch role only after HIT is received
+                        break;  
                     }
                     if (received_char == 'W') {
                         displaytext("CONGRATULATION YOU WIN");
@@ -156,7 +167,7 @@ int main(void) {
             }
             
 
-            PORTC &= ~(1 << 2);  // Turn off signal
+            PORTC &= ~(1 << 2); 
             role = RECEIVER; 
         } 
         
@@ -164,9 +175,9 @@ int main(void) {
             bool has_received = false;
             
             while (!has_received ) {
-                pacer_wait();  // Maintain pacing
+                pacer_wait();  
                 if (ir_uart_read_ready_p()) {
-                    char received_char_2 = ir_uart_getc();  // Receive message
+                    char received_char_2 = ir_uart_getc(); 
                     if (received_char_2 != 'H' && received_char_2 !='M'){
                         if (received_char_2 != '@' ){
 
@@ -182,7 +193,10 @@ int main(void) {
                                 ir_uart_putc('H');
                             }
                             }
-                            else if(!x) {ir_uart_putc('M');}}  // Send HIT response
+                            else if(!x) {
+                            ir_uart_putc('M');
+                            }
+                        }  
                     if (received_char_2 == '@')
                     {
                         has_received = true;
@@ -192,6 +206,7 @@ int main(void) {
                 } 
             }
             role = SENDER; 
+            
         }
     }
 
