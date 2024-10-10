@@ -29,21 +29,42 @@ typedef struct {
 } Shot_response;
 
 bool check_shoot(char shoot , Ship_Placement* placement) {
-    // Check if the shot hits any part of the ships
-    if ((alphabet_matrix[placement->first_ship.row][placement->first_ship.col_one] == shoot) ||
-        (alphabet_matrix[placement->first_ship.row][placement->first_ship.col_two] == shoot) ||
-        (alphabet_matrix[placement->first_ship.row][placement->first_ship.col_three] == shoot) ||
-        (alphabet_matrix[placement->second_ship.row_one][placement->second_ship.col] == shoot) ||
-        (alphabet_matrix[placement->second_ship.row_two][placement->second_ship.col] == shoot)) {
-        counthit+=1;
-        return true;
+    bool did_it_hit=false;
+    if (placement->first_ship.orientation == HORIZONTAL) {
+        if ((alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_1] == shoot) ||
+        (alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_2] == shoot) ||
+        (alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_3] == shoot) ) {
+            did_it_hit=true;
+        }
+    } 
+    if (placement->first_ship.orientation == VERTICAL) {
+        if ((alphabet_matrix[placement->first_ship.variable_location_1][placement->first_ship.none_variable] == shoot) ||
+        (alphabet_matrix[placement->first_ship.variable_location_2][placement->first_ship.none_variable] == shoot) ||
+        (alphabet_matrix[placement->first_ship.variable_location_3][placement->first_ship.none_variable] == shoot) ) {
+            did_it_hit=true;
+        }
     }
-    return false;
+    if (placement->second_ship.orientation == VERTICAL) {
+        if ((alphabet_matrix[placement->second_ship.variable_location_1][placement->second_ship.none_variable] == shoot) ||
+        (alphabet_matrix[placement->second_ship.variable_location_2][placement->second_ship.none_variable] == shoot)) {
+            did_it_hit=true;
+        }
+
+    } 
+    if (placement->second_ship.orientation == VERTICAL) {
+        if ((alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1] == shoot) ||
+        (alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1] == shoot)) {
+            did_it_hit=true;
+        }
+    }
+    if (did_it_hit) {
+        counthit+=1;
+    }
+    return did_it_hit;
 }
 
 
 void delay(int time) {
-    // tinygl_text(text);
     uint16_t loop_count = 0;
     uint16_t loop_time = time * (PACER_RATE * DELAY_VALUE);
     
@@ -51,8 +72,6 @@ void delay(int time) {
         pacer_wait();
         loop_count++;
     }
-    // tinygl_clear();
-    // tinygl_update();
 }
 
 int main(void) {
@@ -72,17 +91,19 @@ int main(void) {
 
     Ship_Placement placement;
     initialize_ship_placement(&placement);
+    bool shoot[HEIGHT][WIDTH] = {false};
+    Shootting shott_hit;
+    initialize_shoot(&shott_hit);
 
     // Place the ships for the game
-    if (placement_of_ship(1, 3, &placement)) {
-        placement_of_ship(0, 2, &placement);
+    if (placement_of_ship(&placement,&shott_hit,SHIP_1,shoot)) {
+        placement_of_ship(&placement,&shott_hit,SHIP_2,shoot);
     }
 
     tinygl_clear();
     draw_block(&placement);
 
-    bool shoot[HEIGHT][WIDTH] = {false};
-    Shotting_done shotting = {0};
+
 
     role_t role = player1 ? SENDER : RECEIVER;
     player1_turn = player1;
@@ -98,8 +119,8 @@ int main(void) {
 
         if (role == SENDER) {
             PORTC |= (1 << 2);  // Signal LED or action for SENDER
-            placed_point(shoot, &shotting);
-            char message = alphabet_matrix[shotting.row][shotting.col];
+            placement_of_ship(&placement,&shott_hit,SHOOT,shoot);
+            char message = alphabet_matrix[shott_hit.row][shott_hit.col];
             ir_uart_putc(message);
             uint16_t time_waited = 0; 
             bool message_received = false;  // Flag to check if message is received
@@ -140,7 +161,6 @@ int main(void) {
         } 
         
         else if (role == RECEIVER) {
-            // Wait to receive the message from SENDER
             bool has_received = false;
             
             while (!has_received ) {
@@ -149,6 +169,7 @@ int main(void) {
                     char received_char_2 = ir_uart_getc();  // Receive message
                     if (received_char_2 != 'H' && received_char_2 !='M'){
                         if (received_char_2 != '@' ){
+
                             bool x= check_shoot(received_char_2 , &placement);
                             if (x) {
                             if (distinct_point_place<=counthit) {
