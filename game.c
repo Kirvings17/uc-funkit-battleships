@@ -1,6 +1,8 @@
 #include "placeship.h"
 #include "determine_player.h"
 #include "letterdisplay.h"
+#include "missile_placement.h"
+
 
 
 static bool player1;
@@ -98,7 +100,6 @@ int main(void) {
     Shootting shott_hit;
     initialize_shoot(&shott_hit);
 
-    // Place the ships for the game
     if (placement_of_ship(&placement,&shott_hit,SHIP_1,shoot)) {
         placement_of_ship(&placement,&shott_hit,SHIP_2,shoot);
     }
@@ -117,10 +118,7 @@ int main(void) {
         role= RECEIVER;
         
     }
-
-
     player1_turn = player1;
-    char pass = 'Q';
 
     char received_char = 0; 
     int count = 0;
@@ -132,7 +130,7 @@ int main(void) {
 
         if (role == SENDER) {
             PORTC |= (1 << 2); 
-            placement_of_ship(&placement,&shott_hit,SHOOT,shoot);
+            placement_shoot(&shott_hit,shoot);
             char message = alphabet_matrix[shott_hit.row][shott_hit.col];
             ir_uart_putc(message);
             uint16_t time_waited = 0; 
