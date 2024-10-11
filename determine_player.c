@@ -1,59 +1,55 @@
+/** @file    determine_player.c
+    @authors Katherine Irving Seguel, Tara Stevens
+    @date    14 October 2024
+    @brief   Set up to determine player 1 and player 2
+*/
+
 #include "determine_player.h"
 #include "timer.h"
 
 
-bool player_determine(void)
-{
-
+bool player_determine(void) {
     bool player_number = 1;
     bool player_selected = 0;
     bool opponent_selected = 0;
     bool stop_loop = 0;  // stop loop once players selected
     bool stop_display = 0;  // stop displaying the message
 
-    while (!stop_loop)
-    {       
+    while (!stop_loop) {       
         pacer_wait();
-        if (!stop_display)
-        {
+        if (!stop_display) {
             tinygl_update();  // Continue to update display until both players are selected
         }
         navswitch_update();
 
         // Player 1 is the person that pushes in navswitch at the beginning
-        if (navswitch_push_event_p(NAVSWITCH_PUSH) && !player_selected)
-        {
+        if (navswitch_push_event_p(NAVSWITCH_PUSH) && !player_selected) {
             player_selected = 1;
             player_number = 1;
         }
 
         // Send signal to other player that you have selected player 1, making the other player 2
-        if (player_selected && !opponent_selected)
-        {
+        if (player_selected && !opponent_selected) {
             ir_uart_putc('a');
             opponent_selected = 1;
         }
 
         // Checks if opponent has chosen what player they are
-        if (ir_uart_read_ready_p())
-        {
+        if (ir_uart_read_ready_p()) {
             char ch = ir_uart_getc();
-            if (ch == 'a')
-            {
+            if (ch == 'a') {
                 opponent_selected = 1;
                 player_selected = 1;
                 player_number = 0;
                 ir_uart_putc('b');
             }
-            else if (ch == 'b')
-            {
+            else if (ch == 'b') {
                 opponent_selected = 1;
             }
         }
 
         // Stop updating the display if both players have been selected
-        if (player_selected && opponent_selected)
-        {
+        if (player_selected && opponent_selected) {
             stop_display = 1;  // Stop updating the display
             stop_loop = 1;  // Exit the loop to proceed with the game
         }

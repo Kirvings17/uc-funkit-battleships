@@ -1,3 +1,9 @@
+/** @file    letter_display.h
+    @authors Katherine Irving Seguel, Tara Stevens
+    @date    14 October 2024
+    @brief   Determines and saves the position of the shots fired
+*/
+
 #ifndef LETTERDISPLAY_H
 #define LETTERDISPLAY_H
 #define DELAY_VALUE 5/4

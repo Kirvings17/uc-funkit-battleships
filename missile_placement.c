@@ -1,3 +1,8 @@
+/** @file    missle_placement.c
+    @authors Katherine Irving Seguel, Tara Stevens
+    @date    14 October 2024
+    @brief   Determines and saves the position of the shots fired
+*/
 
 #include "missile_placement.h"
 #include "placeship.h"
