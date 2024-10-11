@@ -10,6 +10,7 @@
 #include "../fonts/font5x7_1.h"
 #include "navswitch.h"
 #include <avr/io.h>
+#include "button.h"
 
 
 
@@ -67,7 +68,7 @@ typedef struct {
 // void update_point(void);
 
 
-
+uint8_t is_button_pressed(void);
 void save_location_structure(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
 void draw_block(const Ship_Placement *placement);
 void update_block(uint8_t size, Orientation orientation);

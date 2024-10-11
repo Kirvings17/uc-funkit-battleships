@@ -2,13 +2,13 @@
 #include "determine_player.h"
 #include "letterdisplay.h"
 #include "missile_placement.h"
+#include "led.h"
 
 
 
 static bool player1;
 static bool player1_turn;
 static bool has_a_winner = false;
-
 static int counthit = 0; 
 static int distinct_point_place = 5;
 
@@ -81,8 +81,9 @@ void delay(int time) {
 
 int main(void) {
     system_init();
-    DDRC |= (1 << 2); 
-    navswitch_init();
+    button_init();
+    led_init();
+    led_set (LED1, 0);
     tinygl_init(PACER_RATE);
     tinygl_text_speed_set(MESSAGE_RATE);
     tinygl_font_set(&font5x7_1);
@@ -129,7 +130,7 @@ int main(void) {
         navswitch_update();
 
         if (role == SENDER) {
-            PORTC |= (1 << 2); 
+            led_set(LED1, 1);
             placement_shoot(&shott_hit,shoot);
             char message = alphabet_matrix[shott_hit.row][shott_hit.col];
             ir_uart_putc(message);
@@ -151,7 +152,6 @@ int main(void) {
                         displaytext("MISS");
                         delay(1);
                         ir_uart_putc('@');
-                        
                         break;  
                     }
                     if (received_char == 'W') {
@@ -162,9 +162,7 @@ int main(void) {
                     }
                 }
             }
-            
-
-            PORTC &= ~(1 << 2); 
+            led_set (LED1, 0);
             role = RECEIVER; 
         } 
         

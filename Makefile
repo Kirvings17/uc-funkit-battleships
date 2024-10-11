@@ -59,6 +59,9 @@ usart1.o: ../../drivers/avr/usart1.c ../../drivers/avr/system.h ../../drivers/av
 prescale.o: ../../drivers/avr/prescale.c ../../drivers/avr/prescale.h ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+button.o: ../../drivers/button.c ../../drivers/avr/pio.h ../../drivers/avr/system.h ../../drivers/button.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
 placeship.o: placeship.c placeship.h
 	$(CC) -c $(CFLAGS) placeship.c -o placeship.o
 
@@ -72,7 +75,7 @@ missile_placement.o: missile_placement.c missile_placement.h
 	$(CC) -c $(CFLAGS) missile_placement.c -o missile_placement.o
 
 # Link: create ELF output file from object files.
-game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o placeship.o determine_player.o letterdisplay.o missile_placement.o 
+game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o placeship.o determine_player.o letterdisplay.o missile_placement.o button.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 
