@@ -15,12 +15,12 @@
 #include "../fonts/font5x7_1.h"
 #include "navswitch.h"
 #include <avr/io.h>
-#include "placeship.h"
+#include "place_ship.h"
 
 void draw_all_points(bool shooting[HEIGHT][WIDTH]);
 bool has_point_been_placed(uint8_t row_shot, uint8_t col_shot, bool shooting[HEIGHT][WIDTH]);
 void save_shot_location(uint8_t row, uint8_t col, bool shooting[HEIGHT][WIDTH]);
 void shot_placement(Shooting *shot, bool shooting[HEIGHT][WIDTH]) ;
-void update_shot();
+void update_shot(void);
 
 #endif

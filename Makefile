@@ -1,7 +1,7 @@
-# File:   Makefile
-# Author: M. P. Hayes, UCECE
-# Date:   12 Sep 2010
-# Descr:  Makefile for game
+# File:    Makefile
+# Authors: Katherine Irving Seguel, Tara Stevens
+# Date:    14 October 2024
+# Descr:   Makefile for Battleships game
 
 # Definitions.
 CC = avr-gcc
@@ -62,20 +62,20 @@ prescale.o: ../../drivers/avr/prescale.c ../../drivers/avr/prescale.h ../../driv
 button.o: ../../drivers/button.c ../../drivers/avr/pio.h ../../drivers/avr/system.h ../../drivers/button.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-placeship.o: placeship.c placeship.h
-	$(CC) -c $(CFLAGS) placeship.c -o placeship.o
+place_ship.o: place_ship.c place_ship.h
+	$(CC) -c $(CFLAGS) place_ship.c -o place_ship.o
 
 determine_player.o: determine_player.c determine_player.h
 	$(CC) -c $(CFLAGS) determine_player.c -o determine_player.o
 
-letterdisplay.o: letterdisplay.c letterdisplay.h
-	$(CC) -c $(CFLAGS) letterdisplay.c -o letterdisplay.o
+letter_display.o: letter_display.c letter_display.h
+	$(CC) -c $(CFLAGS) letter_display.c -o letter_display.o
 
 missile_placement.o: missile_placement.c missile_placement.h
 	$(CC) -c $(CFLAGS) missile_placement.c -o missile_placement.o
 
 # Link: create ELF output file from object files.
-game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o placeship.o determine_player.o letterdisplay.o missile_placement.o button.o
+game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o place_ship.o determine_player.o letter_display.o missile_placement.o button.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

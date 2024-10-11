@@ -1,11 +1,11 @@
 /** @file    letter_display.h
     @authors Katherine Irving Seguel, Tara Stevens
     @date    14 October 2024
-    @brief   Determines and saves the position of the shots fired
+    @brief   Displays text on LED screen
 */
 
-#ifndef LETTERDISPLAY_H
-#define LETTERDISPLAY_H
+#ifndef LETTER_DISPLAY_H
+#define LETTER_DISPLAY_H
 #define DELAY_VALUE 5/4
 #define PACER_RATE 500
 #define MESSAGE_RATE 10
@@ -15,7 +15,7 @@
 #include "tinygl.h"
 #include "display.h"
 
-void displaytext(char* text);
+void display_text(char* text);
 void display_character(char character);
 #endif
 

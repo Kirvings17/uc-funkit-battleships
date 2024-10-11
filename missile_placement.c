@@ -5,7 +5,7 @@
 */
 
 #include "missile_placement.h"
-#include "placeship.h"
+#include "place_ship.h"
 static uint8_t row = 0;
 static uint8_t col =0;
 
@@ -76,7 +76,7 @@ void shot_placement(Shooting *shot, bool shooting[HEIGHT][WIDTH]) {
 }
 
 
-void update_shot() {
+void update_shot(void) {
         tinygl_point_t point = {col, row};
         tinygl_draw_point(point, 1);
 }
