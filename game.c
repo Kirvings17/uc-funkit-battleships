@@ -64,7 +64,13 @@ bool check_shoot(char shoot , Ship_Placement* placement) {
     }
     return did_it_hit;
 }
-
+ void give_role(role_t *role) {
+    if (player1) {
+        *role= SENDER;
+    } else {
+        *role= RECEIVER;
+    }
+ }
 
 
 
@@ -103,22 +109,17 @@ int main(void) {
 
     if (placement_of_ship(&placement,&shott_hit,SHIP_1,shoot)) {
         placement_of_ship(&placement,&shott_hit,SHIP_2,shoot);
-    }
+    } 
+    //we remove all of this variables adn kkep only the palecement and ship_1
     tinygl_clear();
     draw_block(&placement);
     tinygl_update(); 
-
     delay(1);
     tinygl_clear();
 
     role_t role;
+    give_role(&role);
 
-    if (player1) {
-        role= SENDER;
-    } else {
-        role= RECEIVER;
-        
-    }
     player1_turn = player1;
 
     char received_char = 0; 
@@ -131,9 +132,12 @@ int main(void) {
 
         if (role == SENDER) {
             led_set(LED1, 1);
+
             placement_shoot(&shott_hit,shoot);
             char message = alphabet_matrix[shott_hit.row][shott_hit.col];
-            ir_uart_putc(message);
+            if (ir_uart_write_ready_p()) {
+                ir_uart_putc(message);
+                }
             uint16_t time_waited = 0; 
             bool message_received = false; 
 
@@ -143,15 +147,18 @@ int main(void) {
                     received_char = ir_uart_getc();  
                     if (received_char == 'H') { 
                         displaytext("HIT");
-                        delay(1);
-                        ir_uart_putc('@');
-                        delay(0.9);
+                        // delay(1);
+                        if (ir_uart_write_ready_p()) {
+                            ir_uart_putc('@');
+                        }
+                        // delay(0.9);
                         break;  
                     }
                     if (received_char == 'M') {  
                         displaytext("MISS");
-                        delay(1);
-                        ir_uart_putc('@');
+                        if (ir_uart_write_ready_p()) {
+                            ir_uart_putc('@');
+                        }
                         break;  
                     }
                     if (received_char == 'W') {
@@ -173,23 +180,29 @@ int main(void) {
                 pacer_wait();  
                 if (ir_uart_read_ready_p()) {
                     char received_char_2 = ir_uart_getc(); 
-                    if (received_char_2 != 'H' && received_char_2 !='M'){
-                        if (received_char_2 != '@' ){
+                   
+                    if (received_char_2 != '@'){
 
-                            bool x= check_shoot(received_char_2 , &placement);
-                            if (x) {
+                        bool x= check_shoot(received_char_2 , &placement);
+                        if (x) {
                             if (distinct_point_place<=counthit) {
-                                ir_uart_putc('W');
+                                if (ir_uart_write_ready_p()) {
+                                    ir_uart_putc('W');
+                                }
                                 displaytext("GAME OVER YOU LOST");
                                 has_received = true;
                                 has_a_winner = true;
                                 break;
                             } else {
-                                ir_uart_putc('H');
+                                 if (ir_uart_write_ready_p()) {
+                                    ir_uart_putc('H');
+                                }
                             }
                             }
                             else if(!x) {
-                            ir_uart_putc('M');
+                                if (ir_uart_write_ready_p()) {
+                                    ir_uart_putc('M');
+                                }
                             }
                         }  
                     if (received_char_2 == '@')
@@ -197,7 +210,7 @@ int main(void) {
                         has_received = true;
                         break;    
                     } 
-                    } 
+                    
                 } 
             }
             role = SENDER; 
