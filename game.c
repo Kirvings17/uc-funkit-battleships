@@ -205,6 +205,7 @@ int main(void) {
                                 }
                             }
                         }  
+                        //hola//
                     if (received_char_2 == '@')
                     {
                         has_received = true;
