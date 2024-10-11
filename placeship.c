@@ -2,9 +2,9 @@
 
 // Define the size constants for clarity
 
-static uint8_t row= 0;
-static uint8_t col=0;
-bool button_last_state=false;
+static uint8_t row = 0;
+static uint8_t col = 0;
+bool button_last_state = false;
 
 
 // save the location of ships 

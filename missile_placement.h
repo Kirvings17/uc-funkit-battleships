@@ -11,10 +11,10 @@
 #include <avr/io.h>
 #include "placeship.h"
 
-void draw_all_points(bool shotting[HEIGHT][WIDTH]);
-bool is_point_been_placed(uint8_t row_shoot, uint8_t col_shoot, bool shotting[HEIGHT][WIDTH]);
-void save_location_shoot(uint8_t row, uint8_t col, bool shotting[HEIGHT][WIDTH]);
-void placement_shoot(Shootting *shoot, bool shotting[HEIGHT][WIDTH]) ;
-void update_shoot();
+void draw_all_points(bool shooting[HEIGHT][WIDTH]);
+bool has_point_been_placed(uint8_t row_shot, uint8_t col_shot, bool shooting[HEIGHT][WIDTH]);
+void save_shot_location(uint8_t row, uint8_t col, bool shooting[HEIGHT][WIDTH]);
+void shot_placement(Shooting *shot, bool shooting[HEIGHT][WIDTH]) ;
+void update_shot();
 
 #endif
