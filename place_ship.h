@@ -1,5 +1,11 @@
-#ifndef PLACESHIP_H
-#define PLACESHIP_H
+/** @file    place_ship.h
+    @authors Katherine Irving Seguel, Tara Stevens
+    @date    14 October 2024
+    @brief   Determines and saves the position of 2 ships
+*/
+
+#ifndef PLACE_SHIP_H
+#define PLACE_SHIP_H
 
 
 #include <stdint.h>
@@ -19,9 +25,9 @@
 #define EMPTY_F 16 
 #define SHIP_1_SIZE 3
 #define SHIP_2_SIZE 2
-#define SHOOT_SIZE 1
+#define SHOT_SIZE 1
 
-typedef enum { SHOOT,
+typedef enum { SHOT,
     SHIP_2,
     SHIP_1 
     } Object;
@@ -37,10 +43,10 @@ typedef struct {
     uint8_t col;
     Orientation orientation ;
 
-} Shootting;
+} Shooting;
 
 typedef struct {
-    uint8_t variable_location_1;
+    uint8_t variable_location_1; //CHANGE ALL INSTANCES OF "variable_location", "none_variable" TO A MORE APPROPRIATE NAME
     uint8_t variable_location_2;
     uint8_t variable_location_3;
     uint8_t none_variable;
@@ -69,12 +75,12 @@ typedef struct {
 
 
 uint8_t is_button_pressed(void);
-void save_location_structure(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
+void save_structure_location(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
 void draw_block(const Ship_Placement *placement);
 void update_block(uint8_t size, Orientation orientation);
-bool placement_of_ship( Ship_Placement *placement,Shootting *shoot,Object object_p,bool shotting[HEIGHT][WIDTH]);
-void initialize_ship_placement(Ship_Placement *placement) ;
-void initialize_shoot(Shootting *shoot);
+bool placement_of_ship( Ship_Placement *placement, Shooting *shot, Object object_p, bool shooting[HEIGHT][WIDTH]);
+void initialise_ship_placement(Ship_Placement *placement) ;
+void initialise_shot(Shooting *shot);
 bool placement_of_ship_one(Ship_Placement *placement);
 bool placement_of_ship_two(Ship_Placement *placement);
 // void placement_shot(Shootting *shoot,bool shotting[HEIGHT][WIDTH]);
