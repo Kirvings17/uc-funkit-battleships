@@ -21,7 +21,7 @@ static int distinct_point_place = 5;
 static Role_t current_role_ply;
 
 
-
+char placed_letter[5]={}
 
 
 char alphabet_matrix[7][5] = {
@@ -33,47 +33,77 @@ char alphabet_matrix[7][5] = {
     {'Z', '1', '2', '3', '4'},
     {'9', '8', '7', '6', '5'}
 };
-
 typedef struct {
     uint8_t row;
     uint8_t col;
 } Shot_response;
+bool is_character_in_placed_letters(char letter) {
+    for (int i = 0; i < distinct_point_place; i++) {
+        if (placed_letter[i] == letter) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void add_shot(Ship_Placement* placement) {
+
+
+    
+    if (placement->first_ship.orientation == HORIZONTAL) {
+        placed_letter[0] = alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_1];
+        placed_letter[1] =alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_2];
+        placed_letter[2] =alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_3];
+        distinct_point_place = 3;
+        
+    } 
+    if (placement->first_ship.orientation == VERTICAL) {
+        placed_letter[0] = alphabet_matrix[placement->first_ship.variable_location_1][placement->first_ship.none_variable];
+        placed_letter[1] = alphabet_matrix[placement->first_ship.variable_location_2][placement->first_ship.none_variable];
+        placed_letter[2] =alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_3];
+        distinct_point_place = 3;
+    }
+    if (placement->second_ship.orientation == HORIZONTAL) {
+        char first_point =alphabet_matrix[placement->second_ship.variable_location_1][placement->second_ship.none_variable];
+        char second_point=alphabet_matrix[placement->second_ship.variable_location_2][placement->second_ship.none_variable];
+        if (!is_character_in_placed_letters(first_point)) {
+            placed_letter[distinct_point_place] = first_point;
+            distinct_point_place+=1;
+        }
+        if (!is_character_in_placed_letters(second_point)) {
+            placed_letter[distinct_point_place] = second_point;
+            distinct_point_place+=1;
+        }
+        }
+
+    if (placement->second_ship.orientation == VERTICAL) {
+        char first_point =alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1];
+        char second_point =alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1];
+        if (!is_character_in_placed_letters(first_point)) {
+            placed_letter[distinct_point_place] = first_point;
+            distinct_point_place+=1;
+        }
+        if (!is_character_in_placed_letters(second_point)) {
+            placed_letter[distinct_point_place] = second_point;
+            distinct_point_place+=1;
+        }
+    }
+    
+    
+}
 
 bool check_shot(char shot , Ship_Placement* placement) {
     bool did_it_hit = false;
-    
-    if (placement->first_ship.orientation == HORIZONTAL) {
-        if ((alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_1] == shot) ||
-        (alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_2] == shot) ||
-        (alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_3] == shot) ) {
-            did_it_hit = true;
-        }
-    } 
-    if (placement->first_ship.orientation == VERTICAL) {
-        if ((alphabet_matrix[placement->first_ship.variable_location_1][placement->first_ship.none_variable] == shot) ||
-        (alphabet_matrix[placement->first_ship.variable_location_2][placement->first_ship.none_variable] == shot) ||
-        (alphabet_matrix[placement->first_ship.variable_location_3][placement->first_ship.none_variable] == shot) ) {
-            did_it_hit = true;
-        }
-    }
-    if (placement->second_ship.orientation == VERTICAL) {
-        if ((alphabet_matrix[placement->second_ship.variable_location_1][placement->second_ship.none_variable] == shot) ||
-        (alphabet_matrix[placement->second_ship.variable_location_2][placement->second_ship.none_variable] == shot)) {
-            did_it_hit = true;
-        }
-
-    } 
-    if (placement->second_ship.orientation == VERTICAL) {
-        if ((alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1] == shot) ||
-        (alphabet_matrix[placement->second_ship.none_variable][placement->second_ship.variable_location_1] == shot)) {
-            did_it_hit = true;
-        }
+    if (is_character_in_placed_letters(shot)) {
+        did_it_hit=true;
     }
     if (did_it_hit) {
         count_hit += 1;
     }
     return did_it_hit;
 }
+
+
 
  void give_role(void) {
     if (player1) {
@@ -131,7 +161,7 @@ void switch_roles_during_game(void){
     switch_roles_during_game();
 }
 
-void reciver_action(Ship_Placement* placement) {
+void receiver_action(Ship_Placement* placement) {
     bool has_received = false;
             
     while (!has_received) {
@@ -185,7 +215,7 @@ void game_logic (Shooting *shot_hit, bool shot[HEIGHT][WIDTH], Ship_Placement* p
         } 
         
         else if (current_role_ply == RECEIVER) {
-            reciver_action(placement);
+            receiver_action(placement);
         }
     }
 
@@ -204,7 +234,8 @@ void delay(int time) {
 
 int main(void) {
     system_init();
-    button_init();
+    // button_init();
+    navswitch_init();
     led_init();
     led_set(LED1, OFF);
     tinygl_init(PACER_RATE);
