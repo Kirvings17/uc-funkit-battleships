@@ -15,7 +15,7 @@
 /** Definition for the OFF state, used to turn LEDs off. */
 #define OFF 0
 /** String value to display at the start of the game. */
-#define WELCOME "WELCOME BATTLESHIP"
+#define WELCOME "WELCOME TO BATTLESHIP"
 /** Time value used for delays in the game. */
 #define DELAY_TIME 1
 

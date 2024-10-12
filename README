@@ -4,7 +4,7 @@ This code is intended for use with a UC Fun Kit, which consists of an ATmega32u2
 
 How to Play:
 Start Up Phase:
-Once the code is compiled onto both microcontrollers, "Battleships" will display on the screen. To choose to be Player 1 (which means you go first), press the navigational switch (this will designate the other microcontroller as Player 2). The game then moves into the ship placement phase.
+Once the code is compiled onto both microcontrollers, "WELCOME TO BATTLESHIP" will display on the screen. To choose to be Player 1 (which means you go first), press the navigational switch (this will designate the other microcontroller as Player 2). The game then moves into the ship placement phase.
 
 Ship Placement Phase:
 During this phase, hide your screen from the other player.
@@ -12,7 +12,7 @@ During this phase, hide your screen from the other player.
 A ship of length 3 will appear in the corner of the screen for both players, which can be moved up, down, left, or right using the corresponding directions on the navigational switch. The ship can also be rotated by pressing the button to the side of the screen. To confirm the placement of the ship, press the navigational switch. Next, a ship of length 2 will appear, which can be moved and placed in the same way as the first ship. Once the final ship has been placed, the game moves into the attacking phase.
 
 Attacking Phase:
-Player 1 will be the first to attack. This is indicated by a dot in the corner of the screen and a blue light. The dot can be moved around in the same way as the ships in the ship placement phase. Place this dot where you think the other player might have placed a ship, and press the navigational switch to confirm. If this hits (is in the same position as) one of the other player's ships, "HIT" will display on the screen; otherwise, "MISS" will be displayed.
+Player 1 will be the first to attack. This is indicated by a dot in the corner of the screen and a LED blue light on . The dot can be moved around in the same way as the ships in the ship placement phase. Place this dot where you think the other player might have placed a ship, and press the navigational switch to confirm. If this hits (is in the same position as) one of the other player's ships, "HIT" will display on the screen; otherwise, "MISS" will be displayed.
 
 Following this, it becomes Player 2's turn to attack, which follows the same process as Player 1. When each player attacks again, after the first time, lights will be displayed where a shot has already been fired. The game will continue to switch between the two players until one player has hit all of the other player's ships. When this occurs, the game moves into declaring the winner.
 
