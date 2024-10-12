@@ -7,13 +7,20 @@
 #include "determine_player.h"
 #include "timer.h"
 
-
+/** 
+ * This function uses the navigation switch to determine which of the two players 
+ * will be "Player 1" and who will be "Player 2". The first player to push down the 
+ * navigation switch becomes "Player 1", and the other player automatically becomes "Player 2".
+ * 
+ * @return 1 if the player is the first to push the navigation button, indicating they are Player 1, 
+ *         and 0 if not (meaning they are Player 2).
+ */
 bool player_determine(void) {
     bool player_number = 1;
     bool player_selected = 0;
     bool opponent_selected = 0;
-    bool stop_loop = 0;  // stop loop once players selected
-    bool stop_display = 0;  // stop displaying the message
+    bool stop_loop = 0;  // Stop loop once players selected
+    bool stop_display = 0;  // Stop displaying the message
 
     while (!stop_loop) {       
         pacer_wait();

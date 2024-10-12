@@ -1,8 +1,12 @@
-/** @file    determine_player.h
-    @authors Katherine Irving Seguel, Tara Stevens
-    @date    14 October 2024
-    @brief   Set up to determine player 1 and player 2
-*/
+/** 
+ * @file    determine_player.h
+ * @authors Katherine Irving Seguel, Tara Stevens
+ * @date    14 October 2024
+ * @brief   Setup to determine Player 1 and Player 2.
+ *
+ * This module implements a simple push-button protocol to assign which player 
+ * will be Player 1 and which will be Player 2.
+ */
 
 #ifndef DETERMINE_PLAYER_H
 #define DETERMINE_PLAYER_H
@@ -12,9 +16,15 @@
 #include "navswitch.h"
 #include "ir_uart.h"
 #include "tinygl.h"
-#include "../fonts/font5x7_1.h"
 
-void display_character(char character);
+/** 
+ * This function uses the navigation switch to determine which of the two players 
+ * will be "Player 1" and who will be "Player 2". The first player to push down the 
+ * navigation switch becomes "Player 1", and the other player automatically becomes "Player 2".
+ * 
+ * @return 1 if the player is the first to push the navigation button, indicating they are Player 1, 
+ *         and 0 if not (meaning they are Player 2).
+ */
 bool player_determine(void);
 
 #endif
