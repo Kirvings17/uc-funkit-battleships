@@ -59,8 +59,8 @@ usart1.o: ../../drivers/avr/usart1.c ../../drivers/avr/system.h ../../drivers/av
 prescale.o: ../../drivers/avr/prescale.c ../../drivers/avr/prescale.h ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-# button.o: ../../drivers/button.c ../../drivers/avr/pio.h ../../drivers/avr/system.h ../../drivers/button.h
-# 	$(CC) -c $(CFLAGS) $< -o $@
+button.o: ../../drivers/button.c ../../drivers/avr/pio.h ../../drivers/avr/system.h ../../drivers/button.h
+	$(CC) -c $(CFLAGS) $< -o $@
 
 place_ship.o: place_ship.c place_ship.h
 	$(CC) -c $(CFLAGS) place_ship.c -o place_ship.o
@@ -77,7 +77,7 @@ missile_placement.o: missile_placement.c missile_placement.h
 game_logic.o: game_logic.c game_logic.h
 	$(CC) -c $(CFLAGS) game_logic.c -o game_logic.o
 # Link: create ELF output file from object files.
-game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o place_ship.o determine_player.o letter_display.o missile_placement.o game_logic.o
+game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o place_ship.o determine_player.o letter_display.o missile_placement.o game_logic.o button.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

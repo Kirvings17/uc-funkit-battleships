@@ -17,24 +17,24 @@ bool button_last_state = false;
 void save_structure_location(Ship_Placement *placement, Object type, uint8_t row, uint8_t col) {
     if (type == SHIP_1) {
         if (placement->first_ship.orientation == HORIZONTAL) {
-            placement->first_ship.variable_location_1 = col;
-            placement->first_ship.variable_location_2 = col + 1;
+            placement->first_ship.variable_location_1 = col-1;
+            placement->first_ship.variable_location_2 = col;
             placement->first_ship.variable_location_3 = col + 2;
             placement->first_ship.none_variable=row;
         } else {
-            placement->first_ship.variable_location_1 =row;
-            placement->first_ship.variable_location_2 = row + 1;
-            placement->first_ship.variable_location_3 = row + 2;
+            placement->first_ship.variable_location_1 =row-1;
+            placement->first_ship.variable_location_2 = row ;
+            placement->first_ship.variable_location_3 = row + 1;
             placement->first_ship.none_variable=col;
         }
     } else if (type == SHIP_2) {
         if (placement->second_ship.orientation == HORIZONTAL) {
-            placement->second_ship.variable_location_1 = col;
-            placement->second_ship.variable_location_2 = col + 1;
+            placement->second_ship.variable_location_1 = col-1;
+            placement->second_ship.variable_location_2 = col ;
             placement->second_ship.none_variable = row;
         } else {
-            placement->second_ship.variable_location_1 = row;
-            placement->second_ship.variable_location_2 = row + 1;
+            placement->second_ship.variable_location_1 = row-1;
+            placement->second_ship.variable_location_2 = row ;
             placement->second_ship.none_variable = col;
         }
     }
@@ -72,7 +72,7 @@ void draw_block(const Ship_Placement *placement) {
 // move block position use color
 void update_block(uint8_t size, Orientation orientation) {
     if (orientation == HORIZONTAL) {
-        for (int col_offset = 0; col_offset < size; col_offset++) {
+        for (int col_offset = -1; col_offset < size-1; col_offset++) {
             int col_n = col + col_offset;
             if (col_n >= 0 && col_n < WIDTH) {
                 tinygl_point_t point = {col_n, row};
@@ -80,7 +80,7 @@ void update_block(uint8_t size, Orientation orientation) {
             }
         }
     } else if (orientation == VERTICAL) {
-        for (int row_offset = 0; row_offset < size; row_offset++) {
+        for (int row_offset = -1; row_offset < size-1; row_offset++) {
             int row_n = row + row_offset;
             if (row_n >= 0 && row_n < HEIGHT) {
                 tinygl_point_t point = {col, row_n};
@@ -102,11 +102,8 @@ void tingle_orientation(Orientation *orientation_p) {
 }
 
 bool placement_of_ship_one(Ship_Placement *placement) {
-    Orientation orientation_p;
-    uint8_t size;
-    orientation_p = placement->first_ship.orientation;
-    size = SHIP_1_SIZE;
-
+    uint8_t size = SHIP_1_SIZE;
+    Orientation orientation_p = placement->first_ship.orientation;
     bool exit_loop = false;
 
     while (!exit_loop) {
@@ -121,35 +118,43 @@ bool placement_of_ship_one(Ship_Placement *placement) {
         }
         if (navswitch_push_event_p(NAVSWITCH_SOUTH)) {
             if ((orientation_p == HORIZONTAL && row < HEIGHT - 1) || 
-                (orientation_p == VERTICAL && row < HEIGHT - size)) {
+                (orientation_p == VERTICAL && row <= HEIGHT - size)) {
                 row++;
             }
         }
         if (navswitch_push_event_p(NAVSWITCH_EAST)) {
-            if ((orientation_p == HORIZONTAL && col < WIDTH - size) || 
-                (orientation_p == VERTICAL && col < WIDTH )) {
+            if ((orientation_p == HORIZONTAL && col <= WIDTH -size ) || 
+                (orientation_p == VERTICAL && col < WIDTH - 1 )) {
                     col++;
                 }
         }
         if (navswitch_push_event_p(NAVSWITCH_WEST)) {
-            if (((orientation_p == HORIZONTAL  || orientation_p == VERTICAL) && col > 0)){
+            if ((orientation_p == HORIZONTAL && col > 1 )|| (orientation_p == VERTICAL && col > 0)){
                 col--;
             }
         }
         if (navswitch_push_event_p(NAVSWITCH_NORTH)) {
-            if (((orientation_p == HORIZONTAL  || orientation_p == VERTICAL) && row > 0)) {
+            if ((orientation_p == HORIZONTAL && row > 0) || (orientation_p == VERTICAL && row > 1)) {
                 row--;
             }
         }
 
-        // button_update ();
-        // if (button_push_event_p(BUTTON1)) { 
-            if ((PIND & (1 << PD7))) { 
+        button_update ();
+        if (button_push_event_p(BUTTON1)) { 
             tingle_orientation(&orientation_p);
-            if  (orientation_p == HORIZONTAL && col == WIDTH - 1){
-                    col -= 2;
-                } else if  (orientation_p == VERTICAL && row == HEIGHT -1 ){
-                    row -= 2;}
+            if  (orientation_p == HORIZONTAL){
+                 if (col == WIDTH - 1) {
+                    col-=1;
+                } else if (col==0) {
+                    col+=1;
+                } 
+ 
+            } else if  (orientation_p == VERTICAL){
+                if ( row == HEIGHT -1 )
+                    row -= 1; }
+                if (row==0) {
+                    row+=1;
+                }
                 placement->first_ship.orientation = orientation_p; 
             } 
         tinygl_clear();
@@ -160,11 +165,8 @@ bool placement_of_ship_one(Ship_Placement *placement) {
 }
 
 bool placement_of_ship_two(Ship_Placement *placement) {
-    Orientation orientation_p;
-    uint8_t size;
-    orientation_p = placement->second_ship.orientation;
-    size = SHIP_2_SIZE;
-
+    Orientation orientation_p = placement->second_ship.orientation;
+    uint8_t size= SHIP_2_SIZE;
     bool exit_loop = false;
 
     while (!exit_loop) {
@@ -182,35 +184,39 @@ bool placement_of_ship_two(Ship_Placement *placement) {
                 row++;
             }
             if ((orientation_p == HORIZONTAL && row < HEIGHT - 1) || 
-                (orientation_p == VERTICAL && row < (HEIGHT - size))) {
+                (orientation_p == VERTICAL && row <= (HEIGHT - size))) {
                 row++;
             }
         }
         if (navswitch_push_event_p(NAVSWITCH_EAST)) {
-            if ((orientation_p== HORIZONTAL && col < WIDTH - size) || 
-                (orientation_p == VERTICAL && col < WIDTH )) {
+            if ((orientation_p== HORIZONTAL && col <= WIDTH - size) || 
+                (orientation_p == VERTICAL && col < WIDTH-1 )) {
                     col++;
                 }
         }
         if (navswitch_push_event_p(NAVSWITCH_WEST)) {
-            if ((orientation_p == HORIZONTAL && col > 0) || 
+            if ((orientation_p == HORIZONTAL && col > 1) || 
                 (orientation_p == VERTICAL && col > 0) ){
                 col--;
             }
         }
         if (navswitch_push_event_p(NAVSWITCH_NORTH)) {
-            if (((orientation_p == HORIZONTAL || orientation_p == VERTICAL) && row > 0)) {
+            if ((orientation_p == HORIZONTAL && row>0)|| (orientation_p == VERTICAL && row > 1)) {
                 row--;
             }
         }
-        // button_update ();
-        // if (button_push_event_p (BUTTON1)){ 
-            if ((PIND & (1 << PD7))) { 
+        button_update ();
+        if (button_push_event_p (BUTTON1)){ 
+
             tingle_orientation(&orientation_p);
-            if  (orientation_p == HORIZONTAL && col == WIDTH - 1){
-                    col -=1 ;
-                } else if  (orientation_p == VERTICAL && row == HEIGHT - 1){
-                    row -= 1;
+            if  (orientation_p == HORIZONTAL){
+                if(col ==0) {
+                    col+=1;
+                }
+            } else if  (orientation_p == VERTICAL){
+                    if ( row ==0 ) {
+                        row += 1;
+                    } 
                 } 
                 placement->second_ship.orientation = orientation_p; 
             } 
@@ -227,11 +233,11 @@ bool placement_of_ship(Ship_Placement *placement, Shooting *shot, Object object_
     uint8_t size;
     if (object_p==SHIP_1) {
         row = 0;
-        col = 0;
+        col = 1;
         bool placed = placement_of_ship_one(placement);
         return placed;
     } else if (object_p == SHIP_2) {
-        row = 0;
+        row = 1;
         col = 0;
         bool placed = placement_of_ship_two(placement);
         return placed;

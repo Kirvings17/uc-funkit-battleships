@@ -30,7 +30,7 @@ void delay(int time) {
 
 void initiation(void) {
     system_init();
-    // button_init();
+    button_init();
     navswitch_init();
     led_init();
     led_set(LED1, OFF);
@@ -61,7 +61,7 @@ int main(void) {
     tinygl_clear();
 
     // player1_turn = player1;
-    game_logic(&shot_hit, shot, &placement,player1);
+    game_logic(&shot_hit, shot, &placement,is_player1);
 
     
 
