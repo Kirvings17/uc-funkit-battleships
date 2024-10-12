@@ -1,7 +1,7 @@
 /** 
  * @file    letter_display.h
  *  @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
  * @brief   Provides functionality to display text on the LED matrix screen and 
  *          includes a function for delaying program execution for a specified duration.
  * 

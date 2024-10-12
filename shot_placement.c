@@ -1,10 +1,10 @@
-/** @file    missle_placement.c
+/** @file    shot_placement.c
     @authors Katherine Irving Seguel, Tara Stevens
-    @date    14 October 2024
+    @date    5 October 2024
     @brief   Manages the placement and tracking of shots fired in the game.
 */
 
-#include "missile_placement.h"
+#include "shot_placement.h"
 #include "place_ship.h"
 /** 
  * Holds the current row position of the shot. 

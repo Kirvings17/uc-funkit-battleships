@@ -1,14 +1,12 @@
 /** 
  * @file    game_logic.c
  * @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
  * @brief   Contains the logic of the game, including functions each player 
  *          will perform based on their role. This file handles communication 
  *          between players, tracks hits, and checks if a ship has been hit or not and 
  *          who won or lost the game .
  */
-
-
 #include "game_logic.h"
 
 /** 

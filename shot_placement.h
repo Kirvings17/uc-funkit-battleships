@@ -1,6 +1,6 @@
-/** @file    missle_placement.h
+/** @file    shot_placement.h
     @authors Katherine Irving Seguel, Tara Stevens
-    @date    14 October 2024
+    @date    5 October 2024
     @brief   Manages the placement and tracking of shots fired in the game.
 */
 

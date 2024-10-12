@@ -1,7 +1,7 @@
 /** 
  * @file    determine_player.c
  * @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
  * @brief   Module for assigning Player 1 and Player 2 using a navegation push-button protocol.
  *
  * This module handles the logic for determining which player will be assigned as Player 1 

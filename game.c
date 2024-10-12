@@ -1,13 +1,13 @@
 /** @file    game.c
     @authors Katherine Irving Seguel, Tara Stevens
-    @date    14 October 2024
+    @date    4 October 2024
     @brief   Main file for running Battleship game
 */
 
 #include "place_ship.h"
 #include "determine_player.h"
 #include "letter_display.h"
-#include "missile_placement.h"
+#include "shot_placement.h"
 #include "led.h"
 #include "game_logic.h"
 /** Definition for the ON state, used to turn LEDs on. */

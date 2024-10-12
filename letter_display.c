@@ -1,7 +1,7 @@
 /** 
  * @file    letter_display.c
  * @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
 * @brief    Provides functionality to display text on the LED matrix screen and 
  *          includes a function for delaying program execution for a specified duration.
  * 
@@ -27,9 +27,7 @@ void display_text(char* text) {
     uint16_t loop_time = strlen(text) * (PACER_RATE * DELAY_VALUE); // Calcualte display duration
     
     while (loop_count < loop_time) {
-        pacer_wait();
         tinygl_update();
-        navswitch_update();
         loop_count++; // Increase counter
     }
      // Clear the display after the text is shown

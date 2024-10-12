@@ -1,7 +1,7 @@
 /** 
  * @file    determine_player.h
  * @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
  * @brief   Setup to determine Player 1 and Player 2.
  *
  * This module handles the logic for determining which player will be assigned as Player 1 

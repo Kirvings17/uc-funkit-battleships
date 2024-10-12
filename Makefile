@@ -71,13 +71,13 @@ determine_player.o: determine_player.c determine_player.h
 letter_display.o: letter_display.c letter_display.h
 	$(CC) -c $(CFLAGS) letter_display.c -o letter_display.o
 
-missile_placement.o: missile_placement.c missile_placement.h
-	$(CC) -c $(CFLAGS) missile_placement.c -o missile_placement.o
+shot_placement.o: shot_placement.c shot_placement.h
+	$(CC) -c $(CFLAGS) shot_placement.c -o shot_placement.o
 
 game_logic.o: game_logic.c game_logic.h
 	$(CC) -c $(CFLAGS) game_logic.c -o game_logic.o
 # Link: create ELF output file from object files.
-game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o place_ship.o determine_player.o letter_display.o missile_placement.o game_logic.o button.o
+game.out: game.o pio.o system.o timer.o timer0.o display.o ledmat.o font.o pacer.o tinygl.o led.o navswitch.o ir_uart.o usart1.o prescale.o place_ship.o determine_player.o letter_display.o shot_placement.o game_logic.o button.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

@@ -1,6 +1,6 @@
 /** @file    place_ship.c
  * @authors Katherine Irving Seguel, Tara Stevens
- * @date    14 October 2024
+ * @date    6 October 2024
  * @brief   Manages ship placement and orientation on the LED matrix. 
  * 
  * This module provides functions to move, place, and store the positions of two ships 
