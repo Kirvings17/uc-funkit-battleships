@@ -141,8 +141,10 @@ bool placement_of_ship_one(Ship_Placement *placement) {
                 row--;
             }
         }
-        button_update ();
-        if (button_push_event_p(BUTTON1)) { 
+
+        // button_update ();
+        // if (button_push_event_p(BUTTON1)) { 
+            if ((PIND & (1 << PD7))) { 
             tingle_orientation(&orientation_p);
             if  (orientation_p == HORIZONTAL && col == WIDTH - 1){
                     col -= 2;
@@ -201,8 +203,9 @@ bool placement_of_ship_two(Ship_Placement *placement) {
                 row--;
             }
         }
-        button_update ();
-        if (button_push_event_p (BUTTON1)){ 
+        // button_update ();
+        // if (button_push_event_p (BUTTON1)){ 
+            if ((PIND & (1 << PD7))) { 
             tingle_orientation(&orientation_p);
             if  (orientation_p == HORIZONTAL && col == WIDTH - 1){
                     col -=1 ;
