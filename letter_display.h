@@ -33,6 +33,7 @@
 #include <stdint.h>
 #include "tinygl.h"
 #include "display.h"
+#include "pacer.h"
 /** 
  * Displays the given string on the matrix screen exactly once. 
  * The display duration is calculated based on the string length and pacer settings.
