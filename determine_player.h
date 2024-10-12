@@ -4,8 +4,9 @@
  * @date    14 October 2024
  * @brief   Setup to determine Player 1 and Player 2.
  *
- * This module implements a simple push-button protocol to assign which player 
- * will be Player 1 and which will be Player 2.
+ * This module handles the logic for determining which player will be assigned as Player 1 
+ * and Player 2. The first player to push the navigation switch becomes Player 1, with the 
+ * other player automatically assigned as Player 2.
  */
 
 #ifndef DETERMINE_PLAYER_H

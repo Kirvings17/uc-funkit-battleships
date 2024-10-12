@@ -1,8 +1,13 @@
-/** @file    determine_player.c
-    @authors Katherine Irving Seguel, Tara Stevens
-    @date    14 October 2024
-    @brief   Set up to determine player 1 and player 2
-*/
+/** 
+ * @file    determine_player.c
+ * @authors Katherine Irving Seguel, Tara Stevens
+ * @date    14 October 2024
+ * @brief   Module for assigning Player 1 and Player 2 using a navegation push-button protocol.
+ *
+ * This module handles the logic for determining which player will be assigned as Player 1 
+ * and Player 2. The first player to push the navigation switch becomes Player 1, with the 
+ * other player automatically assigned as Player 2.
+ */
 
 #include "determine_player.h"
 #include "timer.h"
