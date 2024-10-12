@@ -42,19 +42,18 @@ void draw_all_points(bool shooting[HEIGHT][WIDTH]);
 bool has_point_been_placed( bool shooting[HEIGHT][WIDTH]);
 
 /** 
+ * Saves the current shot location by marking it as fired in the shooting array.
+ * 
+ * @param shooting  2D array that tracks whether a shot has been fired at each location.
+ */
+void save_shot_location( bool shooting[HEIGHT][WIDTH]);
+/** 
  * Manages the placement of a shot using the navigation switch. The shot can be moved 
  * around the matrix, and once the switch is pressed, the shot location is checked. 
  * If it has not already been used, it is saved, and the shot's position is stored.
  * 
  * @param shot      Pointer to the Shooting structure holding the shot's row and column.
  * @param shooting  2D array that tracks whether a shot has been fired at each location.
- */
-void save_shot_location( bool shooting[HEIGHT][WIDTH]);
-/** 
- * Initializes the placement of shot by setting the static col and row variables 
- * to their starting positions. the navegation swritch is used to move shoot around and once push it will check whethere is has been placed before is not we will palce it.
- * @param shot       strusture tah thold th ecoloum adn row of the point we want to shoot
- *@param shooting    2D list that holds whether a shot has been firedin that location
  */
 void shot_placement(Shooting *shot, bool shooting[HEIGHT][WIDTH]) ;
 /** 
