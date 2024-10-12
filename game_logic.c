@@ -36,7 +36,7 @@ void add_shot(Ship_Placement* placement) {
     if (placement->first_ship.orientation == VERTICAL) {
         placed_letter[0] = alphabet_matrix[placement->first_ship.variable_location_1][placement->first_ship.none_variable];
         placed_letter[1] = alphabet_matrix[placement->first_ship.variable_location_2][placement->first_ship.none_variable];
-        placed_letter[2] =alphabet_matrix[placement->first_ship.none_variable][placement->first_ship.variable_location_3];
+        placed_letter[2] =alphabet_matrix[placement->first_ship.variable_location_3][placement->first_ship.none_variable];
         distinct_point_place = 3;
     }
     if (placement->second_ship.orientation == VERTICAL) {
@@ -97,7 +97,8 @@ void sender_action(Shooting *shot_hit , bool shot[HEIGHT][WIDTH]) {
     led_set(LED1, ON);
     shot_placement(shot_hit, shot);
     char message = alphabet_matrix[shot_hit->row][shot_hit->col];
-    ir_uart_putc(message);
+    if (ir_uart_write_ready_p()) {
+    ir_uart_putc(message); }
     uint16_t time_waited = 0; 
     bool message_received = false; 
 
@@ -116,9 +117,6 @@ void sender_action(Shooting *shot_hit , bool shot[HEIGHT][WIDTH]) {
             }
             if (received_char == 'M') {  
                 display_text("MISS");
-                // delay(1);
-                // ir_uart_putc('@');
-
                 if (ir_uart_write_ready_p()) {
                     ir_uart_putc('@');
                 }

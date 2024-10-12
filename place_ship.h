@@ -78,12 +78,11 @@ uint8_t is_button_pressed(void);
 void save_structure_location(Ship_Placement *placement, Object type, uint8_t row, uint8_t col);
 void draw_block(const Ship_Placement *placement);
 void update_block(uint8_t size, Orientation orientation);
-bool placement_of_ship( Ship_Placement *placement, Shooting *shot, Object object_p, bool shooting[HEIGHT][WIDTH]);
 void initialise_ship_placement(Ship_Placement *placement) ;
 void initialise_shot(Shooting *shot);
 bool placement_of_ship_one(Ship_Placement *placement);
 bool placement_of_ship_two(Ship_Placement *placement);
-// void placement_shot(Shootting *shoot,bool shotting[HEIGHT][WIDTH]);
+void placement_of_ship(Ship_Placement *placement, Object object_p);
 void tingle_orientation(Orientation *orientation_p);
 
 

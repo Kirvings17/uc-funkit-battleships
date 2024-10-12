@@ -51,8 +51,8 @@ int main(void) {
     bool shot[HEIGHT][WIDTH] = {false};
     Shooting shot_hit;
     initialise_shot(&shot_hit);
-    placement_of_ship(&placement, &shot_hit, SHIP_1, shot);
-    placement_of_ship(&placement, &shot_hit, SHIP_2, shot);
+    placement_of_ship(&placement, SHIP_1);
+    placement_of_ship(&placement, SHIP_2);
     //we remove all of this variables adn kkep only the palecement and ship_1
     tinygl_clear();
     draw_block(&placement);

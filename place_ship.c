@@ -19,7 +19,7 @@ void save_structure_location(Ship_Placement *placement, Object type, uint8_t row
         if (placement->first_ship.orientation == HORIZONTAL) {
             placement->first_ship.variable_location_1 = col-1;
             placement->first_ship.variable_location_2 = col;
-            placement->first_ship.variable_location_3 = col + 2;
+            placement->first_ship.variable_location_3 = col + 1;
             placement->first_ship.none_variable=row;
         } else {
             placement->first_ship.variable_location_1 =row-1;
@@ -228,19 +228,15 @@ bool placement_of_ship_two(Ship_Placement *placement) {
     return false;
 }
 
-bool placement_of_ship(Ship_Placement *placement, Shooting *shot, Object object_p, bool shooting[HEIGHT][WIDTH]) {
-    Orientation orientation_p;
-    uint8_t size;
+void placement_of_ship(Ship_Placement *placement, Object object_p) {
     if (object_p==SHIP_1) {
         row = 0;
         col = 1;
-        bool placed = placement_of_ship_one(placement);
-        return placed;
+        placement_of_ship_one(placement);
     } else if (object_p == SHIP_2) {
         row = 1;
         col = 0;
-        bool placed = placement_of_ship_two(placement);
-        return placed;
+        placement_of_ship_two(placement);
     }
 
 }
