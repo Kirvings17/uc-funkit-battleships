@@ -1,6 +1,5 @@
 #include "game_logic.h"
 
-static bool player1;
 static bool has_a_winner = false;
 static int count_hit = 0; 
 static int distinct_point_place = 5;
@@ -99,7 +98,6 @@ void sender_action(Shooting *shot_hit , bool shot[HEIGHT][WIDTH]) {
     char message = alphabet_matrix[shot_hit->row][shot_hit->col];
     if (ir_uart_write_ready_p()) {
     ir_uart_putc(message); }
-    uint16_t time_waited = 0; 
     bool message_received = false; 
 
     while (!message_received) {
@@ -133,7 +131,7 @@ void sender_action(Shooting *shot_hit , bool shot[HEIGHT][WIDTH]) {
     led_set(LED1, OFF);
     switch_roles_during_game();
 }
-void receiver_action(Ship_Placement* placement) {
+void receiver_action(void) {
     bool has_received = false;
     while (!has_received) {
         pacer_wait();  
@@ -189,7 +187,7 @@ void game_logic (Shooting *shot_hit, bool shot[HEIGHT][WIDTH], Ship_Placement* p
         } 
         
         else if (current_role_ply == RECEIVER) {
-            receiver_action(placement);
+            receiver_action();
         }
     }
 
