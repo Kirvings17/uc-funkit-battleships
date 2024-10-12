@@ -27,6 +27,7 @@ void display_text(char* text) {
     uint16_t loop_time = strlen(text) * (PACER_RATE * DELAY_VALUE); // Calcualte display duration
     
     while (loop_count < loop_time) {
+        pacer_wait();
         tinygl_update();
         loop_count++; // Increase counter
     }
