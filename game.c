@@ -10,24 +10,20 @@
 #include "missile_placement.h"
 #include "led.h"
 #include "game_logic.h"
-
+/** Definition for the ON state, used to turn LEDs on. */
 #define ON 1
+/** Definition for the OFF state, used to turn LEDs off. */
 #define OFF 0
-#define WELCOME "h"
+/** String value to display at the start of the game. */
+#define WELCOME "WELCOME BATTLESHIP"
+/** Time value used for delays in the game. */
+#define DELAY_TIME 1
 
 
-void delay(int time) {
-    uint16_t loop_count = 0;
-    uint16_t loop_time = time * (PACER_RATE * DELAY_VALUE);
-    pacer_wait();
-    while (loop_count < loop_time) {
-        pacer_wait();
-        tinygl_update(); 
-        loop_count++;
-    }
-}
 
-
+/** 
+ * Initializes all the necessary components required to start the game.
+ */
 void initiation(void) {
     system_init();
     button_init();
@@ -42,28 +38,26 @@ void initiation(void) {
     pacer_init(PACER_RATE);
 }
 
+/** 
+ * Main function to run the Battleship game.
+ */
 int main(void) {
-    initiation();
-    display_text(WELCOME);
-    bool is_player1 = player_determine();
-    Ship_Placement placement;
-    initialise_ship_placement(&placement);
-    bool shot[HEIGHT][WIDTH] = {false};
-    Shooting shot_hit;
-    initialise_shot(&shot_hit);
-    placement_of_ship(&placement, SHIP_1);
-    placement_of_ship(&placement, SHIP_2);
-    //we remove all of this variables adn kkep only the palecement and ship_1
+    initiation();                           // Initialize the system and components
+    display_text(WELCOME);                  // Display welcome message
+    bool is_player1 = player_determine();   // Determine if the player is Player 
+    Ship_Placement placement; 
+    initialise_ship_placement(&placement);  // Set Ship_Placement to default values
+    placement_of_ship(&placement, SHIP_1);  // Place Ship 1
+    placement_of_ship(&placement, SHIP_2);  // Place Ship 2
     tinygl_clear();
-    draw_block(&placement);
+    draw_block(&placement);                 // Display both ships on the matrix
     tinygl_update(); 
-    delay(1);
+    delay(DELAY_TIME);                      // Wait for DELAY_TIME while displaying ship placed
     tinygl_clear();
 
-    // player1_turn = player1;
-    game_logic(&shot_hit, shot, &placement,is_player1);
-
-    
-
+    bool shot[HEIGHT][WIDTH] = {false};     // Initialize shot tracking array
+    Shooting shot_hit;
+    initialise_shot(&shot_hit);             // Initialize Shooting structure to default values
+    game_logic(&shot_hit, shot, &placement,is_player1); // Start the game logic
     return 0;
 }
