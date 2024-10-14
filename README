@@ -4,7 +4,7 @@ This code is intended for use with a UC Fun Kit, which consists of an ATmega32u2
 
 How to Play:
 Start Up Phase:
-Once the code is compiled onto both microcontrollers, "BATTLESHIP" will display on the screen. To choose to be Player 1 (which means you go first), press the navigational switch (this will designate the other microcontroller as Player 2). The game then moves into the ship placement phase.
+Once the code is compiled onto both microcontrollers, "BATTLESHIP" will display on the screen. After this has finished displaying, to choose to be Player 1 (which means you go first), press the navigational switch (this will designate the other microcontroller as Player 2). The game then moves into the ship placement phase.
 
 Ship Placement Phase:
 During this phase, hide your screen from the other player.
