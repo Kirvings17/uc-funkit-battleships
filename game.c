@@ -3,7 +3,7 @@
     @date    4 October 2024
     @brief   Main file for running Battleship game
 */
-
+//sdfkdsjf
 #include "place_ship.h"
 #include "determine_player.h"
 #include "letter_display.h"
@@ -18,8 +18,9 @@
 #define WELCOME "BATTLESHIP"
 /** Time value used for delays in the game. */
 #define DELAY_TIME 1
+//hgjgk
 
-
+//time
 
 /** 
  * Initializes all the necessary components required to start the game.
