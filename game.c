@@ -61,3 +61,4 @@ int main(void) {
     game_logic(&shot_hit, shot, &placement,is_player1); // Start the game logic
     return 0;
 }
+//TEST
