@@ -4,8 +4,8 @@
     @brief   Manages the placement and tracking of shots fired in the game.
 */
 
-#ifndef MISSILE_PLACEMENT_H
-#define MISSILE_PLACEMENT_H
+#ifndef SHOT_PLACEMENT_H
+#define SHOT_PLACEMENT_H
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -68,4 +68,4 @@ void update_shot(void);
 
 void initialise_shot(Shooting *shot);
 
-#endif
+#endif /* SHOT_PLACEMENT_H */

@@ -1,20 +1,58 @@
-UC Fun Kit Battleships
+**UC Fun Kit — Battleships**
 
-This code is intended for use with a UC Fun Kit, which consists of an ATmega32u2 microcontroller.
+This project implements a two-player Battleships game for the UC Fun Kit (ATmega32u2).
 
-How to Play:
-Start Up Phase:
-Once the code is compiled onto both microcontrollers, "BATTLESHIP" will display on the screen. After this has finished displaying, to choose to be Player 1 (which means you go first), press the navigational switch (this will designate the other microcontroller as Player 2). The game then moves into the ship placement phase.
+Overview
+- **Platform:** ATmega32u2 (UC Fun Kit)
+- **Input:** Navigation switch and a side button
+- **Output:** 5x7 LED matrix (tinygl) and status LEDs
+- **Players:** Two microcontrollers communicate over IR/serial to play head-to-head
 
-Ship Placement Phase:
-During this phase, hide your screen from the other player.
+Game Flow
+- **Startup:** Both devices display `BATTLESHIP`. Press the navigation switch to become Player 1 (goes first); otherwise you become Player 2.
+- **Ship placement:** Each player places two ships (lengths 3 and 2) using the navswitch to move and the side button to rotate. Hide your board while placing.
+- **Attacking:** Players take turns moving a cursor and firing. Hits show `HIT`, misses show `MISS`. Previously fired positions are displayed so you don't repeat shots.
+- **Win condition:** A player wins when they hit all opponent ship positions. The winner sees `CONGRATULATIONS YOU WIN`, the loser sees `GAME OVER YOU LOST`.
 
-A ship of length 3 will appear in the corner of the screen for both players, which can be moved up, down, left, or right using the corresponding directions on the navigational switch. The ship can also be rotated by pressing the button to the side of the screen. To confirm the placement of the ship, press the navigational switch. Next, a ship of length 2 will appear, which can be moved and placed in the same way as the first ship. Once the final ship has been placed, the game moves into the attacking phase.
+Build & Flash
+1. Install the AVR toolchain and dfu programmer (macOS Homebrew example):
+```bash
+brew update
+brew install avr-gcc avr-libc dfu-programmer
+```
+2. From the project root, build:
+```bash
+cd /path/to/group_201
+make
+```
+3. To flash the board (device must be in DFU mode):
+```bash
+make program
+```
 
-Attacking Phase:
-Player 1 will be the first to attack. This is indicated by a dot in the corner of the screen and a LED blue light on . The dot can be moved around in the same way as the ships in the ship placement phase. Place this dot where you think the other player might have placed a ship, and press the navigational switch to confirm. If this hits (is in the same position as) one of the other player's ships, "HIT" will display on the screen; otherwise, "MISS" will be displayed.
+Notes about project files and dependencies
+- The code depends on driver and utility headers (for example `tinygl.h`, `pacer.h`, and font files). Place the `drivers`, `utils`, and `fonts` folders inside the project root or update the `Makefile` include paths so the compiler can find them.
+- VS Code IntelliSense may show red squiggles if it cannot resolve these headers — add their paths to `.vscode/c_cpp_properties.json` (or copy the SDK folders into the repo) to fix that.
 
-Following this, it becomes Player 2's turn to attack, which follows the same process as Player 1. When each player attacks again, after the first time, lights will be displayed where a shot has already been fired. The game will continue to switch between the two players until one player has hit all of the other player's ships. When this occurs, the game moves into declaring the winner.
+Supplying files for university submission / copyright
+- If your course requires you to supply supporting files (drivers, fonts, utilities), create a ZIP containing the project source plus the specific SDK files you modified or relied on. Avoid including third-party libraries in full unless your assignment asks for them.
+- Recommended submission package contents:
+	- `src/` and `include/` (all project source and headers)
+	- `Makefile`
+	- Any SDK files you changed or were required for compilation (e.g. `drivers/`, `fonts/`, `utils/`), or a short note listing external dependencies and where they came from.
+	- `README` with build/flash instructions and authorship information
 
-Declaring the Winner:
-The winner is the player who has hit all of their opponent's ships before all of their own ships are hit. This is indicated by either "CONGRADULATIONS YOU WIN" or "GAME OVER YOU LOST" displaying across the screen.
+- Copyright note (example wording you can include in the submission):
+	"Certain support files (drivers, fonts, utilities) are provided under the University/third-party licenses. This submission includes only the project code written by the authors. Where third-party files are included, we provide them for compilation convenience and list their original sources and licenses in this README."
+
+Authors
+- Katherine Irving Seguel
+- Tara Stevens
+
+If you want, I can:
+- Patch the `Makefile` to use local includes (if you place `drivers`, `fonts`, `utils` in the project root).
+- Create a `.zip` of the project prepared for submission (excluding large unrelated SDK directories).
+- Update `.vscode/c_cpp_properties.json` with the correct include paths if you tell me where your SDK folder lives.
+
+---
+Updated to be clearer about build steps and submission packaging. If you want, tell me where your SDK or `drivers/fonts/utils` folder is and I will patch the project to build immediately.

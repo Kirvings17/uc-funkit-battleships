@@ -3,14 +3,14 @@
     @date    4 October 2024
     @brief   Main file for running Battleship game
 */
-//sdfkdsjf
-#include "place_ship.h"
+
+#include "place_ship.h" 
 #include "determine_player.h"
 #include "letter_display.h"
 #include "shot_placement.h"
 #include "led.h"
 #include "game_logic.h"
-//sdfhjdkslf
+
 /** Definition for the ON state, used to turn LEDs on. */
 #define ON 1
 /** Definition for the OFF state, used to turn LEDs off. */
